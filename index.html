@@ -204,7 +204,8 @@ option{color:#222;background:#fff}
  <div class="shelf" id="kept"></div>
 </section>
 <section id="people" hidden>
- <h1 id="ph" tabindex="-1">People</h1><p style="margin-bottom:24px">Each person shares a private mailbox with you. Nobody else can see inside it.</p>
+ <h1 id="ph" tabindex="-1">People</h1><p style="margin-bottom:16px">Each person shares a private mailbox with you. Nobody else can see inside it.</p>
+ <p style="margin-bottom:24px"><button class="quiet" id="shareapp">Invite someone</button></p>
  <div id="folk"></div>
  <form id="addf" autocomplete="off"><h2>Add someone</h2>
   <label class="field" for="pn"><span>What you call them</span><input id="pn" maxlength="40"></label>
@@ -218,7 +219,8 @@ option{color:#222;background:#fff}
  <ol><li><h2>Make a free GitHub account</h2><p>GitHub keeps your letters in a private place. Skip this if you already have an account.</p><a class="go" href="https://github.com/signup" target="_blank" rel="noopener">Open GitHub sign-up</a></li>
  <li><h2>Tell your friend your username</h2><p>They need it to make the mailbox you’ll share. If a friend has already invited you, you can skip this.</p></li>
  <li><h2>Make your key</h2><p>Everything is filled in for you. Scroll down, press the green <b>Generate token</b> button, then copy the long code it shows. Keep it private, like a password: it opens your GitHub account.</p><a class="go" href="https://github.com/settings/tokens/new?scopes=repo&amp;description=Letters%20app" target="_blank" rel="noopener">Open the key page</a></li>
- <li><h2>Paste your key here</h2><p>It stays on this device and is never shared.</p><label class="field" for="kx"><span>Your key</span><input id="kx" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="ghp_…"></label><p id="ke" role="status"></p><button id="join">Open my mailbox</button></li></ol>
+ <li><h2>Paste your key here</h2><p>It stays on this device and is never shared.</p><label class="field" for="kx"><span>Your key</span><input id="kx" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="ghp_…"></label><p id="ke" role="status"></p><button id="join">Open my mailbox</button></li>
+ <li><h2>Add Letters to your Home Screen</h2><p>So it opens like a normal app. On an <b>iPhone or iPad</b>, open this page in <b>Safari</b>, tap the Share button (a square with an arrow pointing up), scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>. On an <b>Android phone</b>, open it in <b>Chrome</b>, tap the <b>⋮</b> menu, then <b>Add to Home screen</b>. After that, open Letters from its own icon.</p></li></ol>
 </section>
 </main>
 <script>{
@@ -439,6 +441,10 @@ const people=()=>{$('acct').textContent='';if(me){const span=document.createElem
    return d}))};
 const toPeople=()=>{people();show('people');$('ph').focus({preventScroll:true})};
 $('np').onclick=toPeople;$('tosetup').onclick=()=>{show('setup');$('uh').focus({preventScroll:true})};
+const appUrl=()=>location.origin+location.pathname.replace(/[^/]*$/,'');
+$('shareapp').onclick=async()=>{const url=appUrl(),note=me?`I've set up Letters so we can write each other slow letters — each one takes four days to arrive, like real post. Open ${url} and follow the steps (about 15 minutes, once). My GitHub username is ${me}.`:`Letters — write slow letters that take four days to arrive. ${url}`;
+  try{if(navigator.share){await navigator.share({title:'Letters',text:note});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(note);$('shareapp').textContent='Invitation copied';setTimeout(()=>$('shareapp').textContent='Invite someone',1800)}catch{$('shareapp').textContent=url}};
 $('addf').onsubmit=async e=>{e.preventDefault();const n=$('pn').value.trim(),g=$('pg').value.trim().replace(/^@/,'');
   const bad=!n?['pn','Add a name first.']:folk.some(p=>p.n.toLowerCase()===n.toLowerCase())?['pn','You already have someone called '+n+'.']:!/^[a-z\d](?:-?[a-z\d])*$/i.test(g)?['pg','A GitHub username has only letters, numbers and single dashes.']:g.toLowerCase()===me?['pg','That’s your own username.']:folk.some(p=>p.g&&p.g.toLowerCase()===g.toLowerCase())?['pg','That person already has a mailbox.']:null;
   if(bad){$('pe').textContent=bad[1];$(bad[0]).focus();return}
