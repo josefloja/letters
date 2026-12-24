@@ -6,28 +6,36 @@
 <meta name="theme-color" content="#a9b3a8">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=EB+Garamond:wght@400;500&family=Figtree:wght@400;500&family=Homemade+Apple&family=La+Belle+Aurore&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=EB+Garamond:wght@400;500&family=Figtree:wght@400;500&family=Caveat:wght@500&family=Satisfy&family=Barlow+Condensed&family=Newsreader&display=swap">
 <style>
-:root{--desk:#a9b3a8;--ink:#222c28;--soft:#3b4742;--rule:#22302a55;--paper:#f7f6f1;--pen:#26323d;--env:#e9e6dc;--env2:#dcd8cb;--env3:#cfcabb;--wax:#6b2f38;--wax2:#85424b;--btn:#26322d;--bt:#f5f4ee;--ui:"EB Garamond",Georgia,serif;--fs:18px;color-scheme:light}
+:root{--desk:#a9b3a8;--ink:#222c28;--soft:#3b4742;--rule:#22302a55;--paper:#f7f6f1;--pen:#26323d;--env:#e9e6dc;--env2:#dcd8cb;--env3:#cfcabb;--wax:#6b2f38;--wax2:#85424b;--btn:#26322d;--bt:#f5f4ee;--ui:"Figtree",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--fs:18px;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--desk);color:var(--ink);font:var(--fs)/1.5 var(--ui);overflow-x:clip}
 main{max-width:1000px;margin:auto;padding:36px 20px calc(56px + env(safe-area-inset-bottom,0px))}
 h1{font-size:34px;font-weight:400;line-height:1.1;margin:0 0 8px;text-wrap:balance}
 p{margin:0}
-#write{display:grid;gap:36px;align-items:start}
-@media(min-width:680px){#write{grid-template-columns:minmax(0,1fr) 220px;gap:44px}}
+#write{display:block;max-width:480px;margin:0 auto}
+#wbar{display:flex;gap:10px;justify-content:center;margin:0 0 26px}
+#wbar b{width:30px;height:30px;border-radius:50%;border:1px solid var(--rule);color:var(--soft);font-weight:400;display:flex;align-items:center;justify-content:center;font-size:15px}
+#wbar b[aria-current]{background:var(--wax);color:#fff;border-color:var(--wax)}
+#preview{margin-bottom:26px}
+#wsub{color:var(--soft);margin-bottom:10px}
 .stage{container-type:inline-size;width:100%;max-width:440px;margin:0 auto}
 .paper{--lh:7.6cqw;background:var(--paper);color:var(--pen);height:141.6cqw;padding:10cqw 9cqw;border-radius:1px;box-shadow:0 1px 2px #0003,0 14px 34px -10px #0005;line-height:var(--lh);position:relative;overflow:hidden}
 .paper[data-p=border]::before{content:"";position:absolute;inset:3cqw;border:1px solid var(--wax);outline:1px solid var(--wax);outline-offset:-4px;opacity:.55;pointer-events:none}
+.paper[data-p=corners]::before{content:"";position:absolute;inset:5cqw;pointer-events:none;opacity:.6;background:linear-gradient(var(--wax),var(--wax)) 0 0/6cqw 1.5px,linear-gradient(var(--wax),var(--wax)) 0 0/1.5px 6cqw,linear-gradient(var(--wax),var(--wax)) 100% 0/6cqw 1.5px,linear-gradient(var(--wax),var(--wax)) 100% 0/1.5px 6cqw,linear-gradient(var(--wax),var(--wax)) 0 100%/6cqw 1.5px,linear-gradient(var(--wax),var(--wax)) 0 100%/1.5px 6cqw,linear-gradient(var(--wax),var(--wax)) 100% 100%/6cqw 1.5px,linear-gradient(var(--wax),var(--wax)) 100% 100%/1.5px 6cqw;background-repeat:no-repeat}
 .rules{display:none;position:absolute;inset:10cqw 9cqw;pointer-events:none}
 .rules i{position:absolute;left:0;right:0;border-top:1px solid var(--pen);opacity:.2}
-.paper[data-p=lined]:not(.face)>.rules{display:block}
-.paper[data-p=tinted]{background:color-mix(in srgb,var(--env3) 55%,var(--paper))}
-.paper[data-f=hand]{font-family:"La Belle Aurore",cursive;font-size:6cqw}
+.paper[data-p=dotted]:not(.face){background-image:radial-gradient(color-mix(in srgb,var(--pen) 22%,transparent) 1px,transparent 1.5px);background-size:var(--lh) var(--lh);background-position:9.5cqw 10.5cqw}
+.paper[data-f=hand]{font-family:"Satisfy",cursive;font-size:5.7cqw}
 .paper[data-f=script]{font-family:"Homemade Apple",cursive;font-size:4.9cqw}
 .paper[data-f=type]{font-family:"Courier Prime",monospace;font-size:4.9cqw}
 .paper[data-f=book]{font-family:"EB Garamond",Georgia,serif;font-size:5.5cqw}
+.paper[data-f=marker]{font-family:"Caveat",cursive;font-size:6.3cqw}
+.paper[data-f=flow]{font-family:"Dancing Script",cursive;font-size:5.7cqw}
+.paper[data-f=caps]{font-family:"Barlow Condensed",sans-serif;font-size:4.6cqw;letter-spacing:.04em}
+.paper[data-f=caps],.paper[data-f=caps] input,.paper[data-f=caps] textarea{text-transform:uppercase}
 .in{height:calc(16*var(--lh));position:relative}
 .dear{display:flex;gap:.35em;height:var(--lh);margin-bottom:var(--lh);white-space:nowrap}
 .from{display:flex;gap:.35em;position:absolute;left:0;right:0;bottom:0;height:var(--lh);white-space:nowrap}
@@ -47,6 +55,10 @@ div.text{overflow:visible}
 .tabs span{border-bottom:1px solid transparent}
 .tabs .add{margin-left:auto}
 .under{display:flex;flex-wrap:wrap;gap:0 16px;justify-content:space-between;align-items:center;max-width:440px;min-height:44px;margin:14px auto 0;color:var(--soft);font-size:16px}
+#whead:focus{outline:0}
+.pager{display:flex;justify-content:space-between;align-items:center;max-width:440px;margin:14px auto 0;min-height:44px}
+.pager .link{text-decoration:none}
+.stage{touch-action:pan-y}
 .link{min-height:44px;padding:0;background:none;border:0;color:var(--ink);text-decoration:underline;text-underline-offset:4px;font-weight:400;font-size:16px;cursor:pointer}
 :focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .paper input:focus-visible{outline:0}.dear:focus-within,.from:focus-within{box-shadow:0 1px 0 color-mix(in srgb,var(--pen) 45%,transparent)}
@@ -54,7 +66,6 @@ div.text{overflow:visible}
 .pick{position:relative;display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--rule);border-radius:2px;margin-top:8px;cursor:pointer}
 .pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
 .pick:focus-within{outline:2px solid var(--ink)}
-#cam{display:none}@media(pointer:coarse){#cam{display:flex}}
 fieldset{border:0;border-top:1px solid var(--rule);margin:0;padding:10px 0 12px}
 legend{float:left;width:100%;color:var(--soft);padding:0;font-size:15px}
 .opts{clear:both;display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
@@ -71,6 +82,7 @@ button{font:500 var(--fs) var(--ui);min-height:48px;padding:0 26px;border:1px so
 button:disabled{opacity:.4;cursor:default}
 button.quiet{background:none;color:var(--ink);border-color:var(--rule)}
 #go{width:100%;margin-top:12px}
+#go2{width:100%;margin-top:10px}
 #sent,#read{max-width:600px;margin:auto;text-align:center}
 #read .paper:focus{outline:0}
 #read .paper{text-align:left}
@@ -84,7 +96,7 @@ button.quiet{background:none;color:var(--ink);border-color:var(--rule)}
 #read+.note{text-align:center}
 @media(prefers-reduced-motion:reduce){.flap,.seal{transition:none}}
 .env.ev{container-type:inline-size;color:var(--pen)}
-.ev .who{position:absolute;left:24%;right:12%;top:54%;font:7.5cqw/1.25 "La Belle Aurore",cursive;text-align:left;overflow-wrap:anywhere;max-height:40%;overflow:hidden}
+.ev .who{position:absolute;left:24%;right:12%;top:54%;font:7.2cqw/1.25 "Satisfy",cursive;text-align:left;overflow-wrap:anywhere;max-height:40%;overflow:hidden}
 .ev .st{position:absolute;right:5%;top:7%;width:15%}.ev .st svg{display:block;width:100%}
 .ev .mark{position:absolute;right:13%;top:5%;width:34%;opacity:.72}
 .ev .back{position:absolute;inset:0;width:100%;height:100%}
@@ -130,8 +142,10 @@ option{color:#222;background:#fff}
 <nav id="nav" aria-label="Main" hidden><button id="nw"><span>Write</span></button><button id="nb"><span>Keepsake box</span><span id="new" hidden></span></button><button id="np"><span>People</span></button><button id="nref" class="link" hidden>Check for letters</button></nav>
 <main hidden id="main">
 <section id="write">
-<div>
-  <div class="tabs" id="tabs"></div>
+ <div id="wbar"></div>
+ <h1 id="whead" tabindex="-1">Who is it for?</h1>
+ <p id="wsub">It will take four days to arrive.</p>
+ <div id="preview">
   <div class="stage">
    <div class="paper" id="paper"><div class="in">
     <label class="dear" id="dear" for="to">Dear <input id="to" maxlength="40" autocomplete="off"></label>
@@ -141,31 +155,42 @@ option{color:#222;background:#fff}
    </div><div class="num" id="num"></div></div>
    <div class="paper face" id="face" hidden><img id="fi" alt="" hidden></div>
   </div>
-  <div class="under"><span id="say" role="status"></span><button class="link" id="undo" hidden>Undo</button><button class="link" id="drop">Remove this page</button></div>
+  <div class="pager" id="pager"><button class="link" id="pprev">‹ Previous</button><button class="link" id="pnext">Next ›</button></div>
+  <div class="under" id="under"><span id="say" role="status"></span><button class="link" id="undo" hidden>Undo</button><button class="link" id="drop">Remove this page</button></div>
  </div>
- <div><h1>Write a letter</h1><p style="margin-bottom:20px">It will take four days to arrive.</p>
+ <div class="wc" id="wc1">
   <fieldset><legend>Send to</legend><select id="who" aria-label="Send to" style="clear:both;width:100%;max-width:none"></select></fieldset>
-  <fieldset><legend>Front</legend><div class="opts" id="ks"></div>
+ </div>
+ <div class="wc" id="wc2" hidden>
+  <fieldset><legend>Front of the letter</legend><div class="opts" id="ks"></div>
    <div id="photo" hidden><div class="opts" id="zs"></div>
     <label class="pick"><span id="libt">Choose a photo</span><input type="file" id="lib" accept="image/*"></label>
-    <label class="pick" id="cam"><span>Use the camera</span><input type="file" id="shot" accept="image/*" capture="environment"></label></div></fieldset>
+  </div></fieldset>
+ </div>
+ <div class="wc" id="wc3" hidden>
   <fieldset><legend>Paper</legend><div class="opts" id="ps"></div></fieldset>
   <fieldset><legend>Hand</legend><div class="opts" id="fs"></div></fieldset>
+ </div>
+ <div class="wc" id="wc4" hidden>
   <fieldset><legend>Stamp</legend><div class="opts" id="ss"></div></fieldset>
-  <p id="oops" role="status"></p><button id="go">Seal the letter</button>
+  <p id="oops" role="status"></p><button id="go">Post it openly</button><button id="go2" class="quiet">Post it quietly</button>
+ </div>
+ <p id="wmsg" role="status" style="color:var(--soft);min-height:1.5em;margin-top:14px"></p>
+ <div class="row" id="wnav" style="justify-content:space-between">
+  <button class="quiet" id="wback" hidden>Back</button>
+  <button id="wnext">Next</button>
  </div>
 </section>
 <section id="sent" hidden>
  <h1 id="sh" tabindex="-1"></h1><p id="sp"></p>
  <div class="env ev" id="front"></div>
  <button class="env" id="backside" aria-label="Break the seal and open the letter" hidden>
-  <svg viewBox="0 0 300 200" aria-hidden="true"><path d="M0 0 150 108 0 200z" fill="var(--env2)"/><path d="M300 0 150 108 300 200z" fill="var(--env2)"/><path d="M0 200 138 96q12-8 24 0l138 104z" fill="var(--env)" stroke="var(--env3)"/><path class="flap" d="M0 0h300L163 117q-13 10-26 0z" fill="var(--env2)" stroke="var(--env3)"/>
-  <g class="seal"><path d="M150 93c9-2 13 3 18 6s9 9 7 16 0 13-6 17-12 6-19 5-14-1-18-8-7-12-5-19 5-11 11-14 7-2 12-3z" fill="var(--wax)"/><circle cx="150" cy="115" r="15" fill="var(--wax2)"/><circle cx="150" cy="115" r="15" fill="none" stroke="#0004"/><text id="wi" x="150" y="122" text-anchor="middle" font-family="EB Garamond,Georgia,serif" font-size="20" fill="#fff" fill-opacity=".8"></text></g></svg></button>
+  <svg viewBox="0 0 300 200" aria-hidden="true"><path d="M0 0 150 100 0 200z" fill="var(--env2)"/><path d="M300 0 150 100 300 200z" fill="var(--env2)"/><path d="M0 200 150 100 300 200z" fill="var(--env2)" stroke="var(--env3)"/><path class="flap" d="M0 0 300 0 150 100z" fill="var(--env)" stroke="var(--env3)"/>
+  <g class="seal"><circle cx="150" cy="100" r="16" fill="var(--wax)"/><circle cx="150" cy="100" r="16" fill="none" stroke="#0004"/><text id="wi" x="150" y="106" text-anchor="middle" font-family="EB Garamond,Georgia,serif" font-size="18" fill="#fff" fill-opacity=".85"></text></g></svg></button>
  <div class="row"><button class="quiet" id="tobox">Keepsake box</button><button class="quiet" id="another">Write another</button></div>
 </section>
 <section id="read" hidden>
 <p id="rh"></p>
- <div class="tabs" id="rtabs"></div>
  <div class="stage"><div class="paper" id="rp" tabindex="-1"><div class="in"><div class="dear" id="rt"></div><div class="text" id="rb"></div><div class="from" id="rf"></div></div><div class="num" id="rn"></div></div>
  <div class="paper face" id="rface" tabindex="-1"><img id="ri" alt="Photo on the front of the letter"></div></div>
  <div class="row"><button class="quiet" id="prev">Previous</button><button id="next">Turn the page</button></div>
@@ -205,7 +230,7 @@ const S={
  moon:['Moon',stamp('#4a5468','<path d="M27 14a10 10 0 1 0 6 16A11 11 0 0 1 27 14z" fill="#f4f1e8"/><path d="M9 41h28M13 44.500h20M18 48h10"/>')],
  hills:['Hills',stamp('#7b6470','<circle cx="29" cy="18" r="4.500"/><path d="M5 34q9-12 17-4t19-5M5 40q10-9 19-3t17-4M5 46q11-7 20-2t16-3"/>')],
  swallow:['Swallow',stamp('#6d6a5c','<path d="M9 20q9 0 13 6 5-9 14-11-6 5-7 13 4 3 8 3-5 3-10 1-4 4-13 11 5-7 6-12-3-7-11-11z" fill="#f4f1e8"/>')]};
-const P={plain:'Plain',border:'Bordered',lined:'Lined',tinted:'Tinted'},F={hand:'Pen',script:'Script',type:'Typewriter',book:'Print'};
+const P={plain:'Plain',dotted:'Dotted',border:'Bordered',corners:'Corners'},F={hand:'Pen',marker:'Marker',type:'Typewriter',caps:'Capitals'};
 const fill=(id,n,o)=>$(id).innerHTML=Object.entries(o).map(([k,v])=>`<label><input type="radio" name="${n}" id="${n}-${k}" value="${k}" ${Array.isArray(v)?`aria-label="${v[0]}"`:''}>${Array.isArray(v)?v[1]:`<span>${v}</span>`}</label>`).join('');
 fill('ps','p',P);fill('fs','f',F);fill('ss','s',S);
 fill('ks','k',{plain:'Plain',photo:'Photo'});fill('zs','z',{fill:'Fill the front',whole:'Whole photo'});
@@ -255,7 +280,7 @@ const nameFor=login=>{const p=folk.find(x=>x.g&&x.g.toLowerCase()===login.toLowe
 const toLetter=(id,m,d,sha)=>{const fromLogin=(d.fromLogin||'').toLowerCase();const dir=fromLogin===me?'sent':'got';
   return{id,repo:m.full,other:m.other,sha:sha||'',dir,sent:+d.sent||0,to:String(d.to||''),from:dir==='got'?(String(d.from||'')||nameFor(m.other)):String(d.from||''),who:dir==='sent'?(d.who||nameFor(m.other)):nameFor(m.other),
     pages:Array.isArray(d.pages)?d.pages.map(x=>({t:String(x?.t??''),c:!!x?.c,sep:String(x?.sep??'')})):[{t:'',c:false,sep:''}],
-    p:d.p||'plain',f:d.f||'hand',s:d.s||'fern',k:d.k==='photo'?'photo':'plain',z:d.z==='whole'?'whole':'fill',pos:Array.isArray(d.pos)&&d.pos.length===2?d.pos:[50,50],photo:typeof d.photo==='string'?d.photo:''}};
+    p:d.p||'plain',f:d.f||'hand',s:d.s||'fern',k:d.k==='photo'?'photo':'plain',z:d.z==='whole'?'whole':'fill',pos:Array.isArray(d.pos)&&d.pos.length===2?d.pos:[50,50],photo:typeof d.photo==='string'?d.photo:'',surprise:!!d.surprise}};
 const sendLetter=async(m,d)=>{const path='l/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.json';
   const r=await api('/repos/'+m.full+'/contents/'+path,{method:'PUT',body:JSON.stringify({message:'A letter',content:b64(JSON.stringify(d))})});
   if(!r.ok)throw new Error('The letter could not be sent ('+r.status+')');let sha='';try{sha=(await r.json())?.content?.sha||''}catch{}if(sha)keep('letters.msg.'+sha,d);return{id:m.full+'/'+path,sha}};
@@ -286,10 +311,28 @@ const front=(boxEl,img,l)=>{const has=l.k==='photo'&&!!l.photo;boxEl.className='
 const look=()=>{$('paper').dataset.p=on('p');$('paper').dataset.f=on('f');const has=front($('face'),$('fi'),{...get(),photo}),want=on('k')==='photo';$('photo').hidden=!want;$('zs').hidden=!has;$('libt').textContent=photo?'Choose another photo':'Choose a photo';
   const drag=has&&on('z')==='fill';if(drag){$('face').tabIndex=0;$('face').setAttribute('role','group');$('face').setAttribute('aria-label','Front photo. Drag it, or use the arrow keys, to choose what shows.')}else for(const a of['tabindex','role','aria-label'])$('face').removeAttribute(a)};
 const open=i=>{cur=i;const f=i===0;$('face').hidden=!f;$('paper').hidden=f;if(!f&&stale){reflow();cur=Math.min(cur,pages.length)}
-  const n=pages.length;tabs($('tabs'),n,cur,open,true);$('undo').hidden=!gone;$('drop').hidden=f||n===1;
+  const n=pages.length;setPager(f,n);$('undo').hidden=!gone;$('drop').hidden=f||n===1;
   if(f){look();const has=on('k')==='photo'&&photo;say(gone?'Page removed.':!has?'The front is plain.':on('z')==='fill'?'Drag the photo to choose what shows.':'The whole photo shows.');return}
   $('dear').hidden=cur!==1;$('sign').hidden=cur!==n;$('body').style.setProperty('--n',cur===1?12:14);$('body').setAttribute('aria-label',`Page ${cur} of your letter`);
   if($('body').value!==pages[cur-1].t)$('body').value=pages[cur-1].t;$('num').textContent=n>1?cur:'';say(gone?'Page removed.':n>1?`Page ${cur} of ${n}`:'')};
+const setPager=(f,n)=>{$('pprev').disabled=f;$('pprev').textContent=cur===1?'‹ Front':'‹ Previous';$('pnext').textContent=f?'Start writing ›':(cur>=n?'Add a page +':'Next ›')};
+const pnext=()=>{const n=pages.length;if(cur===0){open(1);return}if(cur>=n){if(n>=MAX){say(`That’s the last page. A letter holds ${MAX}.`);return}gone=null;pages.push({t:'',c:false,sep:''});open(n+1);saveDraft();$('body').focus();return}open(cur+1)};
+const pprev=()=>{if(cur>0)open(cur-1)};
+$('pnext').onclick=pnext;$('pprev').onclick=pprev;
+const swipe=(el,next,prev,guard)=>{let x,y,ok;el.addEventListener('touchstart',e=>{if(e.touches.length!==1){ok=false;return}const t=e.touches[0];x=t.clientX;y=t.clientY;ok=!(guard&&guard(e.target))},{passive:true});el.addEventListener('touchend',e=>{if(!ok)return;ok=false;const t=e.changedTouches[0],dx=t.clientX-x,dy=t.clientY-y;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5){dx<0?next():prev()}})};
+swipe(document.querySelector('#write .stage'),pnext,pprev,t=>wstep!==4||($('face').classList.contains('fill')&&$('face').contains(t)));
+let wstep=1;
+const WHEAD={1:'Who is it for?',2:'Choose the front',3:'Paper and hand',4:'Write your letter'};
+const goStep=n=>{wstep=n;$('wmsg').textContent='';
+ $('wbar').innerHTML=[1,2,3,4].map(i=>`<b${i===n?' aria-current="step"':''}>${i}</b>`).join('');
+ $('whead').textContent=WHEAD[n];$('wsub').hidden=n!==1;
+ for(const i of[1,2,3,4])$('wc'+i).hidden=i!==n;
+ $('preview').hidden=n===1;$('pager').hidden=$('under').hidden=n!==4;$('body').readOnly=n!==4;
+ $('wback').hidden=n===1;$('wnext').hidden=n===4;
+ if(n===2)open(0);else if(n>=3){if(!cur)cur=1;open(cur)}
+ try{$('whead').focus({preventScroll:true})}catch{}scrollTo(0,0)};
+$('wnext').onclick=()=>{if(wstep===1&&!$('who').value){$('wmsg').textContent=folk.some(p=>p.ok)?'Choose who to send it to first.':'Add someone on the People screen first.';$('who').focus();return}const t=Math.min(4,wstep+1);goStep(t);if(t===4)setTimeout(()=>{try{$('body').focus()}catch{}},0)};
+$('wback').onclick=()=>goStep(Math.max(1,wstep-1));
 const typed=()=>{const el=$('body'),i=cur-1,[a,b]=run(i),old=pages[i].t;let at=el.selectionStart;pages[i].t=el.value;for(let j=a;j<i;j++)at+=pages[j].t.length+pages[j].sep.length;
   const out=split(join(a,b),a===0);if(pages.length-(b-a+1)+out.length>MAX&&out.length>b-a+1){pages[i].t=old;el.value=old;say(`That's the last page. A letter holds ${MAX}.`);return}
   gone=null;pages.splice(a,b-a+1,...out);let j=a;while(j<a+out.length-1&&at>pages[j].t.length){at-=pages[j].t.length+pages[j].sep.length;j++}
@@ -314,7 +357,7 @@ $('from').addEventListener('input',()=>{localStorage.setItem('letters.signature'
 const take=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;open(0);say('Adding the photo…');const u=URL.createObjectURL(file);
   try{const im=new Image();im.src=u;await im.decode();const k=Math.min(1,1200/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);photo=c.toDataURL('image/jpeg',.8);pos=[50,50];saveDraft();open(0)}
   catch{say("That file couldn't be opened as a photo. Try a JPEG or PNG.")}finally{URL.revokeObjectURL(u)}};
-$('lib').onchange=$('shot').onchange=take;
+$('lib').onchange=take;
 const nudge=(dx,dy)=>{const f=$('face'),im=$('fi');if(!im.naturalWidth||!f.classList.contains('fill'))return;const W=f.clientWidth,H=f.clientHeight,k=Math.max(W/im.naturalWidth,H/im.naturalHeight);pos=[[dx,im.naturalWidth*k-W],[dy,im.naturalHeight*k-H]].map(([mv,over],i)=>over>1?Math.min(100,Math.max(0,pos[i]-mv/over*100)):pos[i]);im.style.objectPosition=pos[0]+'% '+pos[1]+'%'};
 let hold=null;
 $('fi').onload=()=>{const im=$('fi');$('face').style.touchAction=im.naturalWidth/im.naturalHeight>100/141.6?'pan-y':'pan-x'};
@@ -337,12 +380,12 @@ const face=(el,l,back)=>{if(back){el.innerHTML=backSvg();el.querySelector('text'
   const st=Object.hasOwn(S,l.s)?S[l.s][1]:'';
   el.innerHTML=`<span class="who"></span><span class="st">${st}</span><svg class="mark" viewBox="0 0 150 80" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="40" cy="40" r="31"/><circle cx="40" cy="40" r="20"/>${[24,35,46,57].map(y=>`<path d="M76 ${y}q9-6 18 0t18 0 18 0 18 0"/>`).join('')}<g fill="currentColor" stroke="none" text-anchor="middle" font-family="EB Garamond,Georgia,serif"><text x="40" y="40" font-size="11">${day(l.sent,{month:'short',day:'numeric'})}</text><text x="40" y="51" font-size="9">${new Date(l.sent).getFullYear()}</text></g></svg>`;
   el.querySelector('.who').textContent=l.dir==='sent'?(l.who||l.to||'You'):l.from;return el};
-const item=l=>{const ready=here(l),b=document.createElement(ready?'button':'div'),h=document.createElement('span'),e=document.createElement('span'),w=document.createElement('b'),n=document.createElement('small');b.className='item';h.className='hold';e.className='env ev';
+const item=l=>{const ready=here(l),tap=ready&&l.dir!=='sent',b=document.createElement(tap?'button':'div'),h=document.createElement('span'),e=document.createElement('span'),w=document.createElement('b'),n=document.createElement('small');b.className='item';h.className='hold';e.className='env ev';
   if(ready&&opened(l)&&l.k==='photo'&&l.photo){const p=document.createElement('span');p.className='peek';p.style.backgroundImage=`url("${l.photo}")`;h.append(p)}
   face(e,l,ready&&!opened(l));h.append(e);w.textContent=l.dir==='sent'?'To '+(l.who||l.to||'someone'):'From '+(l.from||'someone');
-  n.textContent=!ready?'Arrives '+day(due(l),{weekday:'long',month:'long',day:'numeric'}):opened(l)?day(l.sent,{month:'long',day:'numeric',year:'numeric'}):'Arrived. Tap to open.';
-  b.append(h,w,n);if(ready)b.onclick=()=>opened(l)?openLetter(l):arrive(l);return b};
-const openBox=()=>{const a=all(),way=a.filter(l=>!here(l)),n=count(),who=l=>l.dir==='sent'?(l.who||l.to):l.from,dir=on('d'),was=$('whom').value;
+  n.textContent=!ready?'Arrives '+day(due(l),{weekday:'long',month:'long',day:'numeric'})+(l.dir==='sent'?(l.surprise?' · a surprise':' · they know'):''):opened(l)?day(l.sent,{month:'long',day:'numeric',year:'numeric'}):'Arrived. Tap to open.';
+  b.append(h,w,n);if(tap)b.onclick=()=>opened(l)?openLetter(l):arrive(l);return b};
+const openBox=()=>{const a=all(),way=a.filter(l=>!here(l)&&(l.dir==='sent'||!l.surprise)),n=count(),who=l=>l.dir==='sent'?(l.who||l.to):l.from,dir=on('d'),was=$('whom').value;
   $('bs').textContent=!folk.length?'Add someone on the People screen to start writing.':n?(n===1?'One letter is waiting to be opened.':n+' letters are waiting to be opened.'):'Letters stay sealed until they arrive, then live here.';
   $('wayw').hidden=!way.length;$('way').replaceChildren(...way.reverse().map(item));
   const kept=a.filter(here),names=[...new Set(kept.map(who).filter(Boolean))].sort((x,y)=>x.localeCompare(y));
@@ -355,31 +398,33 @@ const toBox=()=>{openBox();$('bh').focus({preventScroll:true})};
 $('nb').onclick=$('tobox').onclick=$('close').onclick=toBox;
 /* ---------- reading ---------- */
 let L=null,at=0,sure=false;
-const turn=(i,focus=true)=>{at=i;const l=L,n=l.pages.length,f=i===0;$('rface').hidden=!f;$('rp').hidden=f;tabs($('rtabs'),n,i,turn);
+const turn=(i,focus=true)=>{at=i;const l=L,n=l.pages.length,f=i===0;$('rface').hidden=!f;$('rp').hidden=f;
   if(f)front($('rface'),$('ri'),l);else{$('rp').dataset.p=l.p;$('rp').dataset.f=l.f;$('rt').hidden=i!==1;$('rt').textContent='Dear '+l.to+',';$('rb').style.setProperty('--n',i===1?12:14);$('rb').textContent=l.pages[i-1].t;$('rf').hidden=i!==n;$('rf').textContent='From '+l.from;$('rn').textContent=n>1?i:''}
   $('prev').disabled=f;$('next').disabled=i===n;if(focus)(f?$('rface'):$('rp')).focus({preventScroll:true})};
 const openLetter=l=>{L=l;sure=false;$('rs').textContent='';$('rh').textContent=(l.dir==='sent'?'To '+(l.who||l.to):'From '+l.from)+', sent '+day(l.sent,{month:'long',day:'numeric',year:'numeric'});$('reply').hidden=l.dir==='sent';show('read');turn(l.k==='photo'&&l.photo?0:1)};
 $('prev').onclick=()=>turn(at-1);$('next').onclick=()=>turn(at+1);
 $('read').addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&at<L.pages.length)turn(at+1);if(e.key==='ArrowLeft'&&at>0)turn(at-1)});
+swipe(document.querySelector('#read .stage'),()=>{if(L&&at<L.pages.length)turn(at+1)},()=>{if(at>0)turn(at-1)});
 /* ---------- sealing & arriving ---------- */
 const side=b=>{$('front').hidden=b;$('backside').hidden=!b};
-const blank=(to,who='')=>{photo='';gone=null;show('write');putDraft({who,to,from:localStorage.getItem('letters.signature')||'',pages:[{t:''}],k:'plain',z:'fill',p:on('p'),f:on('f'),s:on('s'),pos:[50,50]});saveDraft()};
+const blank=(to,who='')=>{wstep=1;photo='';gone=null;show('write');putDraft({who,to,from:localStorage.getItem('letters.signature')||'',pages:[{t:''}],k:'plain',z:'fill',p:on('p'),f:on('f'),s:on('s'),pos:[50,50]});saveDraft()};
 const begun=()=>pages.some(p=>p.t.trim())||(on('k')==='photo'&&!!photo);
 const arrive=l=>{L=l;$('sh').textContent='A letter has arrived';$('sp').textContent='Tap the seal to open it.';$('wi').textContent=initial(l);$('backside').classList.remove('open');side(true);show('sent');$('backside').focus({preventScroll:true})};
-$('go').onclick=async()=>{const l=get();if(!l.who){$('oops').textContent=folk.some(p=>p.ok)?'Choose who to send it to first.':'Add someone on the People screen first.';$('who').focus();return}
+const send=async surprise=>{const l=get();if(!l.who){$('oops').textContent=folk.some(p=>p.ok)?'Choose who to send it to first.':'Add someone on the People screen first.';$('who').focus();return}
   if(!begun()){$('oops').textContent='There’s nothing in this letter yet.';open(1);$('body').focus();return}
   const person=folk.find(p=>p.ok&&p.n===l.who);if(!person){$('oops').textContent='That person is not set up yet.';return}
-  const data={v:1,fromLogin:me,who:person.n,to:l.to||person.n,from:l.from||'',pages:pages.map(p=>({...p})),p:l.p,f:l.f,s:l.s,k:l.k,z:l.z,pos:l.pos,photo:l.k==='photo'?photo:'',sent:Date.now()};
-  $('oops').textContent='';$('go').disabled=true;$('go').textContent='Sending…';
+  const data={v:1,fromLogin:me,who:person.n,to:l.to||person.n,from:l.from||'',pages:pages.map(p=>({...p})),p:l.p,f:l.f,s:l.s,k:l.k,z:l.z,pos:l.pos,photo:l.k==='photo'?photo:'',surprise:!!surprise,sent:Date.now()};
+  $('oops').textContent='';$('go').disabled=$('go2').disabled=true;(surprise?$('go2'):$('go')).textContent='Posting…';
   try{const{id,sha}=await sendLetter({full:person.repo},data);letters.push(toLetter(id,{full:person.repo,other:person.g},data,sha));saveList();
-    const Lx=letters[letters.length-1];face($('front'),Lx);$('sh').textContent='On its way';$('sp').textContent='Arrives '+day(due(Lx),{weekday:'long',month:'long',day:'numeric'})+'. It stays sealed until then, for both of you.';
+    const Lx=letters[letters.length-1],who=person.n;face($('front'),Lx);$('sh').textContent='On its way';$('sp').textContent='Arrives '+day(due(Lx),{weekday:'long',month:'long',day:'numeric'})+'. It stays sealed until then.'+(surprise?' '+who+' won’t know it’s coming until it lands.':' '+who+' will see it’s on the way.');
     blank('');side(false);show('sent');$('sh').focus();}
   catch(err){$('oops').textContent=(err instanceof AuthError)?'Your key didn’t work. Set it up again on the People screen.':(err.message||'Something went wrong. Check your connection and try again.')}
-  finally{$('go').disabled=false;$('go').textContent='Seal the letter'}};
+  finally{$('go').disabled=$('go2').disabled=false;$('go').textContent='Post it openly';$('go2').textContent='Post it quietly'}};
+$('go').onclick=()=>send(false);$('go2').onclick=()=>send(true);
 $('backside').onclick=()=>{const e=$('backside');if(e.classList.contains('open'))return;e.classList.add('open');mark(L,{open:true});setTimeout(()=>{if(!$('sent').hidden)openLetter(L)},950)};
-$('nw').onclick=()=>{show('write');open(cur)};
-$('another').onclick=()=>{show('write');open(1);$('who').focus()};
-$('reply').onclick=()=>{if(begun()&&!sure){sure=true;$('rs').textContent=`You’ve already started a letter${$('to').value?' to '+$('to').value:''}. Tap Write back again to replace it.`;return}blank(L.from,L.who);$('body').focus()};
+$('nw').onclick=()=>{show('write');goStep(wstep||1)};
+$('another').onclick=()=>{show('write');goStep(1);$('who').focus()};
+$('reply').onclick=()=>{if(begun()&&!sure){sure=true;$('rs').textContent=`You’ve already started a letter${$('to').value?' to '+$('to').value:''}. Tap Write back again to replace it.`;return}blank(L.from,L.who);goStep(4);$('body').focus()};
 let lastWho='';$('who').addEventListener('change',()=>{const v=$('who').value,t=$('to').value.trim();if(v&&(!t||t===lastWho)){$('to').value=v;saveDraft()}lastWho=v;$('oops').textContent=''});
 /* ---------- people ---------- */
 const invite=()=>`I've made us a private mailbox for writing slow letters. Each one takes four days to arrive, like real post.\n\nOpen ${location.origin+location.pathname.replace(/[^/]*$/,'')} and follow the steps. It takes about 15 minutes, once. My GitHub username is ${me}.`;
@@ -388,7 +433,7 @@ const people=()=>{$('acct').textContent='';if(me){const span=document.createElem
   $('folk').replaceChildren(...folk.map(p=>{const d=document.createElement('div'),t=document.createElement('div'),b=document.createElement('b'),m=document.createElement('small');d.className='person';b.textContent=p.n;
    const got=all().filter(l=>here(l)&&(l.dir==='sent'?(l.who||l.to):l.from)===p.n)[0];m.textContent=!p.live?'Waiting for '+p.n+' to join':(got?'Last letter '+day(got.sent):'No letters yet');t.append(b,m);d.append(t);
    const w=document.createElement('button');w.className='quiet';
-   w.textContent='Write';w.setAttribute('aria-label','Write to '+p.n);w.onclick=()=>{show('write');if(!begun()){blank(p.n,p.n);lastWho=p.n;$('body').focus();return}pickWho(p.n);lastWho=p.n;open(1)};d.append(w);
+   w.textContent='Write';w.setAttribute('aria-label','Write to '+p.n);w.onclick=()=>{show('write');if(!begun()){blank(p.n,p.n);lastWho=p.n}else{pickWho(p.n);lastWho=p.n}goStep(4);$('body').focus()};d.append(w);
    if(!p.live){const x=document.createElement('div');x.className='more';const inv=document.createElement('button');inv.className='link';inv.textContent=shownP===p.n?'Hide invitation':'Show invitation';inv.setAttribute('aria-expanded',shownP===p.n);inv.onclick=()=>{shownP=shownP===p.n?'':p.n;people()};x.append(inv);
     if(shownP===p.n){const q=document.createElement('div'),c=document.createElement('button');q.className='msg';q.textContent=invite();c.className='link';c.textContent='Copy to send';c.onclick=async()=>{try{await navigator.clipboard.writeText(invite());c.textContent='Copied'}catch{getSelection().selectAllChildren(q);c.textContent='Selected. Now copy it.'}};x.append(q,c)}d.append(x)}
    return d}))};
@@ -427,7 +472,7 @@ const sync=async()=>{if(syncing)return syncing;syncing=(async()=>{
 })().finally(()=>{syncing=null});return syncing};
 /* ---------- boot ---------- */
 const boot=async()=>{
-  const d=read('letters.draft',{});putDraft(d&&d.pages?d:{from:localStorage.getItem('letters.signature')||''});
+  const d=read('letters.draft',{});putDraft(d&&d.pages?d:{from:localStorage.getItem('letters.signature')||''});goStep(1);
   if(me){letters=loadSaved();count()}
   document.fonts.ready.then(()=>{stale=true;if(!$('write').hidden)open(cur)});
   $('splash').hidden=true;$('main').hidden=false;
