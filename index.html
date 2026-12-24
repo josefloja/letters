@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=EB+Garamond:wght@400;500&family=Figtree:wght@400;500&family=Caveat:wght@500&family=Satisfy&family=Barlow+Condensed&family=Newsreader&display=swap">
 <style>
-:root{--desk:#a2b89b;--ink:#222c28;--soft:#3b4742;--rule:#22302a55;--paper:#f7f6f1;--pen:#26323d;--env:#e9e6dc;--env2:#dcd8cb;--env3:#cfcabb;--wax:#883a44;--wax2:#9d4e58;--btn:#26322d;--bt:#f5f4ee;--ui:"Figtree",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--fs:18px;color-scheme:light}
+:root{--desk:#a2b89b;--ink:#222c28;--soft:#3b4742;--rule:#22302a55;--paper:#f6f1e4;--pen:#26323d;--env:#ece4d2;--env2:#dfd6c2;--env3:#d2c8b2;--wax:#883a44;--wax2:#9d4e58;--btn:#26322d;--bt:#f5f4ee;--ui:"Figtree",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--fs:18px;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--desk);color:var(--ink);font:var(--fs)/1.5 var(--ui);overflow-x:clip}
@@ -100,11 +100,11 @@ button.quiet{background:none;color:var(--ink);border-color:var(--rule)}
 .ev .st{position:absolute;right:5%;top:7%;width:15%}.ev .st svg{display:block;width:100%}
 .ev .mark{position:absolute;right:13%;top:4%;width:44%;opacity:.82}
 .ev .back{position:absolute;inset:0;width:100%;height:100%}
-#nav{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;padding:4px 20px;border-bottom:1px solid var(--rule)}
+#nav{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;padding:6px 20px 12px;border-bottom:1px solid var(--rule)}
 #nav button{min-height:46px;padding:0;background:none;border:0;color:var(--soft);font-weight:400}
 #nav span{border-bottom:1px solid transparent}#nav [aria-current] span{border-color:currentColor;color:var(--ink)}
 #nav #new{color:#fff;display:inline-block;margin-left:7px;min-width:22px;padding:0 6px;border-radius:11px;background:var(--wax);font-size:15px;line-height:22px;text-align:center}
-#nav #nref{margin-left:auto;align-self:center;min-height:36px;padding:0 14px;font-size:15px;color:var(--ink);background:none;border:1px solid var(--rule);border-radius:2px;font-weight:500}
+#nav #nref{margin-left:auto;align-self:center;min-height:36px;padding:0 14px;font-size:15px;color:var(--bt);background:#2f4a37;border:1px solid #2f4a37;border-radius:2px;font-weight:500}
 #box h2{font-size:23px;font-weight:400;line-height:1.2;margin:0}
 #box header{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;min-height:52px;border-top:1px solid var(--rule);margin-top:32px}
 #box header h2{margin-right:auto}
@@ -199,7 +199,7 @@ option{color:#222;background:#fff}
 <section id="box" hidden>
  <h1 id="bh" tabindex="-1">Keepsake box</h1><p id="bs"></p>
  <div id="wayw"><header><h2>On their way</h2></header><div class="shelf" id="way"></div></div>
- <header><h2>Kept letters</h2><div class="dirs" role="radiogroup" aria-label="Which letters"><label><input type="radio" name="d" id="d-all" value="all" checked><span>All</span></label><label><input type="radio" name="d" id="d-got" value="got"><span>Received</span></label><label><input type="radio" name="d" id="d-sent" value="sent"><span>Sent</span></label></div>
+ <header><h2>Kept letters</h2><div class="dirs" role="radiogroup" aria-label="Which letters"><label><input type="radio" name="d" id="d-all" value="all"><span>All</span></label><label><input type="radio" name="d" id="d-got" value="got" checked><span>Received</span></label><label><input type="radio" name="d" id="d-sent" value="sent"><span>Sent</span></label></div>
  <select id="whom" aria-label="Letters with"></select></header>
  <div class="shelf" id="kept"></div>
 </section>
@@ -279,13 +279,14 @@ const loadLetters=async box=>{const out=[];for(const m of box){const r=await api
     out.push(toLetter(id,m,data,file.sha))}}
   return out};
 const nameFor=login=>{const p=folk.find(x=>x.g&&x.g.toLowerCase()===login.toLowerCase());return p?p.n:login};
+const canonId=id=>String(id).replace("/l/","/");
 const toLetter=(id,m,d,sha)=>{const fromLogin=(d.fromLogin||'').toLowerCase();const dir=fromLogin===me?'sent':'got';
   return{id,repo:m.full,other:m.other,sha:sha||'',dir,sent:+d.sent||0,to:String(d.to||''),from:dir==='got'?(String(d.from||'')||nameFor(m.other)):String(d.from||''),who:dir==='sent'?(d.who||nameFor(m.other)):nameFor(m.other),
     pages:Array.isArray(d.pages)?d.pages.map(x=>({t:String(x?.t??''),c:!!x?.c,sep:String(x?.sep??'')})):[{t:'',c:false,sep:''}],
     p:d.p||'plain',f:d.f||'hand',s:d.s||'fern',k:d.k==='photo'?'photo':'plain',z:d.z==='whole'?'whole':'fill',pos:Array.isArray(d.pos)&&d.pos.length===2?d.pos:[50,50],photo:typeof d.photo==='string'?d.photo:'',surprise:!!d.surprise}};
 const sendLetter=async(m,d)=>{const path='l/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.json';
   const r=await api('/repos/'+m.full+'/contents/'+path,{method:'PUT',body:JSON.stringify({message:'A letter',content:b64(JSON.stringify(d))})});
-  if(!r.ok)throw new Error('The letter could not be sent ('+r.status+')');let sha='';try{sha=(await r.json())?.content?.sha||''}catch{}if(sha)keep('letters.msg.'+sha,d);return{id:m.full+'/'+path,sha}};
+  if(!r.ok)throw new Error('The letter could not be sent ('+r.status+')');let sha='';try{sha=(await r.json())?.content?.sha||''}catch{}if(sha)keep('letters.msg.'+sha,d);return{id:m.full+'/'+path.replace(/^l\//,''),sha}};
 /* ---------- people (friendly names live on this device) ---------- */
 let folk=read('letters.people',[]);if(!Array.isArray(folk))folk=[];
 let box=[];            /* mailboxes discovered on GitHub */
@@ -373,7 +374,7 @@ const here=l=>l.dir==='sent'||!!seen[l.id]?.open||Date.now()>=due(l);
 const opened=l=>l.dir==='sent'||!!seen[l.id]?.open;
 const mark=(l,o)=>{seen[l.id]={...seen[l.id],...o};keep('letters.seen',seen);count()};
 const saveList=()=>keep('letters.list',letters.map(l=>({id:l.id,repo:l.repo,other:l.other,sha:l.sha})));
-const loadSaved=()=>read('letters.list',[]).map(e=>{const d=letterCache(e.sha);return d?toLetter(e.id,{full:e.repo,other:e.other},d,e.sha):null}).filter(Boolean);
+const loadSaved=()=>{const seen={};for(const e of read('letters.list',[])){const d=letterCache(e.sha);if(!d)continue;const id=canonId(e.id);if(seen[id])continue;seen[id]=toLetter(id,{full:e.repo,other:e.other},d,e.sha)}return Object.values(seen)};
 const all=()=>letters.slice().sort((a,b)=>b.sent-a.sent);
 const count=()=>{const n=all().filter(l=>here(l)&&!opened(l)).length;$('new').hidden=!n;$('new').textContent=n;$('nb').setAttribute('aria-label','Keepsake box'+(n?`, ${n} to open`:''));return n};
 const backSvg=()=>`<svg class="back" viewBox="0 0 300 200" aria-hidden="true">${$('backside').querySelector('svg').innerHTML.replace(/ id="wi"/,'')}</svg>`;
@@ -483,7 +484,7 @@ const sync=async()=>{if(syncing)return syncing;syncing=(async()=>{
   box=await listMailboxes();
   await mergeFolk();
   const loaded=await loadLetters(box);const byId={};for(const l of loaded)byId[l.id]=l;
-  for(const l of letters)if(!byId[l.id]&&l.dir==='sent')byId[l.id]=l; /* keep a just-sent letter visible */
+  for(const l of letters){const k=canonId(l.id);if(!byId[k]&&l.dir==='sent')byId[k]=l;} /* keep a just-sent letter visible */
   letters=Object.values(byId);saveList();
   count();pickWho($('who').value);
 })().finally(()=>{syncing=null});return syncing};
