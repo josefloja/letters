@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Letters</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Write slow letters to a few people. Each takes four days to arrive, like real post.">
+<meta name="theme-color" content="#a9b3a8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=EB+Garamond:wght@400;500&family=Figtree:wght@400;500&family=Homemade+Apple&family=La+Belle+Aurore&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<style>
+:root{--desk:#a9b3a8;--ink:#222c28;--soft:#3b4742;--rule:#22302a55;--paper:#f7f6f1;--pen:#26323d;--env:#e9e6dc;--env2:#dcd8cb;--env3:#cfcabb;--wax:#6b2f38;--wax2:#85424b;--btn:#26322d;--bt:#f5f4ee;--ui:"EB Garamond",Georgia,serif;--fs:18px;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--desk);color:var(--ink);font:var(--fs)/1.5 var(--ui);overflow-x:clip}
+main{max-width:1000px;margin:auto;padding:36px 20px calc(56px + env(safe-area-inset-bottom,0px))}
+h1{font-size:34px;font-weight:400;line-height:1.1;margin:0 0 8px;text-wrap:balance}
+p{margin:0}
+#write{display:grid;gap:36px;align-items:start}
+@media(min-width:680px){#write{grid-template-columns:minmax(0,1fr) 220px;gap:44px}}
+.stage{container-type:inline-size;width:100%;max-width:440px;margin:0 auto}
+.paper{--lh:7.6cqw;background:var(--paper);color:var(--pen);height:141.6cqw;padding:10cqw 9cqw;border-radius:1px;box-shadow:0 1px 2px #0003,0 14px 34px -10px #0005;line-height:var(--lh);position:relative;overflow:hidden}
+.paper[data-p=border]::before{content:"";position:absolute;inset:3cqw;border:1px solid var(--wax);outline:1px solid var(--wax);outline-offset:-4px;opacity:.55;pointer-events:none}
+.rules{display:none;position:absolute;inset:10cqw 9cqw;pointer-events:none}
+.rules i{position:absolute;left:0;right:0;border-top:1px solid var(--pen);opacity:.2}
+.paper[data-p=lined]:not(.face)>.rules{display:block}
+.paper[data-p=tinted]{background:color-mix(in srgb,var(--env3) 55%,var(--paper))}
+.paper[data-f=hand]{font-family:"La Belle Aurore",cursive;font-size:6cqw}
+.paper[data-f=script]{font-family:"Homemade Apple",cursive;font-size:4.9cqw}
+.paper[data-f=type]{font-family:"Courier Prime",monospace;font-size:4.9cqw}
+.paper[data-f=book]{font-family:"EB Garamond",Georgia,serif;font-size:5.5cqw}
+.in{height:calc(16*var(--lh));position:relative}
+.dear{display:flex;gap:.35em;height:var(--lh);margin-bottom:var(--lh);white-space:nowrap}
+.from{display:flex;gap:.35em;position:absolute;left:0;right:0;bottom:0;height:var(--lh);white-space:nowrap}
+.dear input,.from input,.text{font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0;margin:0;width:100%;line-height:var(--lh)}
+.dear input,.from input{--o:4cqw;box-sizing:content-box;flex:1;width:auto;height:calc(var(--lh) + 2*var(--o));padding:0 var(--o);margin:calc(-1*var(--o));line-height:var(--lh)}
+.text{--o:4cqw;display:block;resize:none;box-sizing:border-box;width:calc(100% + 2*var(--o));height:calc(var(--n,14)*var(--lh) + 2*var(--o));padding:var(--o);margin:calc(-1*var(--o));position:relative;white-space:pre-wrap;overflow-wrap:break-word;overflow:hidden}
+div.text{overflow:visible}
+#ruler{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none}
+.num{position:absolute;bottom:3.6cqw;left:0;right:0;text-align:center;font:14px/1.4 var(--ui);opacity:.65}
+.face{padding:0}.face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none;user-select:none}
+.face.whole img{inset:8cqw;width:calc(100% - 16cqw);height:calc(100% - 16cqw);object-fit:contain}
+.face.fill::before{display:none}
+#face.fill{cursor:grab}
+.tabs{display:flex;flex-wrap:wrap;gap:4px 6px;max-width:440px;margin:0 auto 14px}
+.tabs button{min-height:44px;min-width:44px;padding:0 10px;background:none;border:0;color:var(--soft);font-weight:400}
+.tabs [aria-current] span{color:var(--ink);border-color:currentColor}
+.tabs span{border-bottom:1px solid transparent}
+.tabs .add{margin-left:auto}
+.under{display:flex;flex-wrap:wrap;gap:0 16px;justify-content:space-between;align-items:center;max-width:440px;min-height:44px;margin:14px auto 0;color:var(--soft);font-size:16px}
+.link{min-height:44px;padding:0;background:none;border:0;color:var(--ink);text-decoration:underline;text-underline-offset:4px;font-weight:400;font-size:16px;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.paper input:focus-visible{outline:0}.dear:focus-within,.from:focus-within{box-shadow:0 1px 0 color-mix(in srgb,var(--pen) 45%,transparent)}
+.paper textarea:focus-visible{outline:0}
+.pick{position:relative;display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--rule);border-radius:2px;margin-top:8px;cursor:pointer}
+.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+.pick:focus-within{outline:2px solid var(--ink)}
+#cam{display:none}@media(pointer:coarse){#cam{display:flex}}
+fieldset{border:0;border-top:1px solid var(--rule);margin:0;padding:10px 0 12px}
+legend{float:left;width:100%;color:var(--soft);padding:0;font-size:15px}
+.opts{clear:both;display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+.opts label{position:relative;display:flex;align-items:center;min-height:44px;cursor:pointer}
+.opts input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+label span{border-bottom:1px solid transparent;line-height:1.35}
+label:has(:checked)>span{border-color:currentColor}
+label:not(:has(:checked))>span{color:var(--soft)}
+label:has(input[type=radio]:focus-visible){outline:2px solid var(--ink)}
+#ss{grid-template-columns:repeat(4,1fr);column-gap:8px;padding-top:8px}
+#ss svg{width:100%;max-width:50px;display:block;opacity:.6}
+#ss :checked+svg{opacity:1;outline:1px solid var(--ink);outline-offset:4px}
+button{font:500 var(--fs) var(--ui);min-height:48px;padding:0 26px;border:1px solid var(--btn);border-radius:2px;background:var(--btn);color:var(--bt);cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+button.quiet{background:none;color:var(--ink);border-color:var(--rule)}
+#go{width:100%;margin-top:12px}
+#sent,#read{max-width:600px;margin:auto;text-align:center}
+#read .paper:focus{outline:0}
+#read .paper{text-align:left}
+.env{display:block;position:relative;width:100%;max-width:480px;aspect-ratio:1.5;margin:36px auto;background:var(--env);border-radius:2px;box-shadow:0 1px 2px #0003,0 18px 40px -12px #0006;padding:0;border:0}
+#backside>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.flap,.seal{transition:transform .8s,opacity .35s}
+.flap{transform-origin:0 0}
+.open .flap{transform:scaleY(-.9)}.open .seal{opacity:0}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+.note{font-size:15px;color:var(--soft);margin-top:32px}
+#read+.note{text-align:center}
+@media(prefers-reduced-motion:reduce){.flap,.seal{transition:none}}
+.env.ev{container-type:inline-size;color:var(--pen)}
+.ev .who{position:absolute;left:24%;right:12%;top:54%;font:7.5cqw/1.25 "La Belle Aurore",cursive;text-align:left;overflow-wrap:anywhere;max-height:40%;overflow:hidden}
+.ev .st{position:absolute;right:5%;top:7%;width:15%}.ev .st svg{display:block;width:100%}
+.ev .mark{position:absolute;right:13%;top:5%;width:34%;opacity:.72}
+.ev .back{position:absolute;inset:0;width:100%;height:100%}
+#nav{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;padding:4px 20px;border-bottom:1px solid var(--rule)}
+#nav button{min-height:46px;padding:0;background:none;border:0;color:var(--soft);font-weight:400}
+#nav span{border-bottom:1px solid transparent}#nav [aria-current] span{border-color:currentColor;color:var(--ink)}
+#nav #new{color:#fff;display:inline-block;margin-left:7px;min-width:22px;padding:0 6px;border-radius:11px;background:var(--wax);font-size:15px;line-height:22px;text-align:center}
+#nref{margin-left:auto;font-size:16px}
+#box h2{font-size:23px;font-weight:400;line-height:1.2;margin:0}
+#box header{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;min-height:52px;border-top:1px solid var(--rule);margin-top:32px}
+#box header h2{margin-right:auto}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 20px;padding-top:6px}
+@media(min-width:680px){.shelf{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:30px 28px}}
+.item{display:block;width:100%;min-height:0;padding:0;background:none;border:0;color:inherit;font-weight:400;text-align:left;border-radius:2px}
+div.item{cursor:default}
+.item .hold{display:block;position:relative;padding-top:15%}
+.item .env{margin:0;max-width:none;box-shadow:0 1px 2px #0003,0 8px 18px -8px #0006}
+.item .peek{position:absolute;left:5%;right:5%;top:0;height:60%;background:center 38%/cover;border:3px solid var(--paper);border-bottom:0;box-shadow:0 1px 3px #0004}
+button.item:hover .env{transform:translateY(-2px)}
+.item b{display:block;font-weight:500;margin-top:10px;line-height:1.3;overflow-wrap:anywhere}.item small{display:block;font-size:15px;line-height:1.35;color:var(--soft)}
+.dirs{display:flex;gap:18px}.dirs label{position:relative;display:flex;align-items:center;min-height:44px;cursor:pointer}.dirs input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+select{font:inherit;font-size:16px;min-height:44px;max-width:170px;padding:0 6px;color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:2px}
+option{color:#222;background:#fff}
+.person{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:14px 0;border-top:1px solid var(--rule)}
+.person b{display:block;font-weight:500;font-size:20px;line-height:1.25;overflow-wrap:anywhere}.person small{display:block;font-size:15px;color:var(--soft)}
+.person button{min-height:44px;padding:0 18px}
+.more{grid-column:1/-1}.more .link{margin-right:20px}
+#people,#setup{max-width:600px;margin:auto}
+#people form{border-top:1px solid var(--rule);margin-top:8px;padding-top:20px}
+#people h2,#setup h2{font-size:23px;font-weight:400;line-height:1.2;margin:0 0 8px}
+.field{display:block;margin:14px 0}.field span{display:block;border:0!important;margin-bottom:4px}
+.field input{font:inherit;width:100%;min-height:48px;padding:0 12px;color:var(--ink);background:#ffffff38;border:1px solid var(--rule);border-radius:2px}
+.msg{white-space:pre-wrap;background:var(--paper);color:var(--pen);padding:20px;margin:8px 0 12px;font-size:17px;box-shadow:0 1px 2px #0003;overflow-wrap:anywhere}
+#setup ol{list-style:none;margin:28px 0 0;padding:0;counter-reset:n}
+#setup li{counter-increment:n;border-top:1px solid var(--rule);padding:18px 0 20px 48px;position:relative}
+#setup li::before{content:counter(n);position:absolute;left:0;top:18px;width:30px;height:30px;border-radius:50%;background:var(--wax);color:#fff;text-align:center;line-height:30px}
+#setup .go{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-underline-offset:4px}
+.none{color:var(--soft);padding:6px 0}
+#rh{color:var(--soft);margin-bottom:14px}
+#splash{position:fixed;inset:0;display:grid;place-items:center;background:var(--desk);color:var(--soft);z-index:5}
+</style></head><body>
+<div id="splash">Opening your letters…</div>
+<nav id="nav" aria-label="Main" hidden><button id="nw"><span>Write</span></button><button id="nb"><span>Keepsake box</span><span id="new" hidden></span></button><button id="np"><span>People</span></button><button id="nref" class="link" hidden>Check for letters</button></nav>
+<main hidden id="main">
+<section id="write">
+<div>
+  <div class="tabs" id="tabs"></div>
+  <div class="stage">
+   <div class="paper" id="paper"><div class="in">
+    <label class="dear" id="dear" for="to">Dear <input id="to" maxlength="40" autocomplete="off"></label>
+    <textarea class="text" id="body" aria-label="Page 1 of your letter"></textarea>
+    <textarea class="text" id="ruler" tabindex="-1" aria-hidden="true"></textarea>
+    <label class="from" id="sign" for="from">From <input id="from" maxlength="40" autocomplete="off"></label>
+   </div><div class="num" id="num"></div></div>
+   <div class="paper face" id="face" hidden><img id="fi" alt="" hidden></div>
+  </div>
+  <div class="under"><span id="say" role="status"></span><button class="link" id="undo" hidden>Undo</button><button class="link" id="drop">Remove this page</button></div>
+ </div>
+ <div><h1>Write a letter</h1><p style="margin-bottom:20px">It will take four days to arrive.</p>
+  <fieldset><legend>Send to</legend><select id="who" aria-label="Send to" style="clear:both;width:100%;max-width:none"></select></fieldset>
+  <fieldset><legend>Front</legend><div class="opts" id="ks"></div>
+   <div id="photo" hidden><div class="opts" id="zs"></div>
+    <label class="pick"><span id="libt">Choose a photo</span><input type="file" id="lib" accept="image/*"></label>
+    <label class="pick" id="cam"><span>Use the camera</span><input type="file" id="shot" accept="image/*" capture="environment"></label></div></fieldset>
+  <fieldset><legend>Paper</legend><div class="opts" id="ps"></div></fieldset>
+  <fieldset><legend>Hand</legend><div class="opts" id="fs"></div></fieldset>
+  <fieldset><legend>Stamp</legend><div class="opts" id="ss"></div></fieldset>
+  <p id="oops" role="status"></p><button id="go">Seal the letter</button>
+ </div>
+</section>
+<section id="sent" hidden>
+ <h1 id="sh" tabindex="-1"></h1><p id="sp"></p>
+ <div class="env ev" id="front"></div>
+ <button class="env" id="backside" aria-label="Break the seal and open the letter" hidden>
+  <svg viewBox="0 0 300 200" aria-hidden="true"><path d="M0 0 150 108 0 200z" fill="var(--env2)"/><path d="M300 0 150 108 300 200z" fill="var(--env2)"/><path d="M0 200 138 96q12-8 24 0l138 104z" fill="var(--env)" stroke="var(--env3)"/><path class="flap" d="M0 0h300L163 117q-13 10-26 0z" fill="var(--env2)" stroke="var(--env3)"/>
+  <g class="seal"><path d="M150 93c9-2 13 3 18 6s9 9 7 16 0 13-6 17-12 6-19 5-14-1-18-8-7-12-5-19 5-11 11-14 7-2 12-3z" fill="var(--wax)"/><circle cx="150" cy="115" r="15" fill="var(--wax2)"/><circle cx="150" cy="115" r="15" fill="none" stroke="#0004"/><text id="wi" x="150" y="122" text-anchor="middle" font-family="EB Garamond,Georgia,serif" font-size="20" fill="#fff" fill-opacity=".8"></text></g></svg></button>
+ <div class="row"><button class="quiet" id="tobox">Keepsake box</button><button class="quiet" id="another">Write another</button></div>
+</section>
+<section id="read" hidden>
+<p id="rh"></p>
+ <div class="tabs" id="rtabs"></div>
+ <div class="stage"><div class="paper" id="rp" tabindex="-1"><div class="in"><div class="dear" id="rt"></div><div class="text" id="rb"></div><div class="from" id="rf"></div></div><div class="num" id="rn"></div></div>
+ <div class="paper face" id="rface" tabindex="-1"><img id="ri" alt="Photo on the front of the letter"></div></div>
+ <div class="row"><button class="quiet" id="prev">Previous</button><button id="next">Turn the page</button></div>
+ <div class="row"><button class="quiet" id="reply">Write back</button><button class="quiet" id="close">Keepsake box</button></div><p id="rs" role="status" style="margin-top:14px"></p>
+</section>
+<section id="box" hidden>
+ <h1 id="bh" tabindex="-1">Keepsake box</h1><p id="bs"></p>
+ <div id="wayw"><header><h2>On their way</h2></header><div class="shelf" id="way"></div></div>
+ <header><h2>Kept letters</h2><div class="dirs" role="radiogroup" aria-label="Which letters"><label><input type="radio" name="d" id="d-all" value="all" checked><span>All</span></label><label><input type="radio" name="d" id="d-got" value="got"><span>Received</span></label><label><input type="radio" name="d" id="d-sent" value="sent"><span>Sent</span></label></div>
+ <select id="whom" aria-label="Letters with"></select></header>
+ <div class="shelf" id="kept"></div>
+</section>
+<section id="people" hidden>
+ <h1 id="ph" tabindex="-1">People</h1><p style="margin-bottom:24px">Each person shares a private mailbox with you. Nobody else can see inside it.</p>
+ <div id="folk"></div>
+ <form id="addf" autocomplete="off"><h2>Add someone</h2>
+  <label class="field" for="pn"><span>What you call them</span><input id="pn" maxlength="40"></label>
+  <label class="field" for="pg"><span>Their GitHub username</span><input id="pg" maxlength="39" autocapitalize="none" spellcheck="false"></label>
+  <p id="pe" role="status"></p><button id="addb" style="margin-top:8px">Make their mailbox</button></form>
+ <p id="acct" style="margin-top:28px;color:var(--soft)"></p>
+ <p style="margin-top:8px"><button class="link" id="tosetup">What a new person does the first time</button></p>
+</section>
+<section id="setup" hidden>
+ <h1 id="uh" tabindex="-1">Set up this device</h1><p>You do this once on each phone or computer. After that, letters simply arrive here.</p>
+ <ol><li><h2>Make a free GitHub account</h2><p>GitHub keeps your letters in a private place. Skip this if you already have an account.</p><a class="go" href="https://github.com/signup" target="_blank" rel="noopener">Open GitHub sign-up</a></li>
+ <li><h2>Tell your friend your username</h2><p>They need it to make the mailbox you’ll share. If a friend has already invited you, you can skip this.</p></li>
+ <li><h2>Make your key</h2><p>Everything is filled in for you. Scroll down, press the green <b>Generate token</b> button, then copy the long code it shows. Keep it private, like a password: it opens your GitHub account.</p><a class="go" href="https://github.com/settings/tokens/new?scopes=repo&amp;description=Letters%20app" target="_blank" rel="noopener">Open the key page</a></li>
+ <li><h2>Paste your key here</h2><p>It stays on this device and is never shared.</p><label class="field" for="kx"><span>Your key</span><input id="kx" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="ghp_…"></label><p id="ke" role="status"></p><button id="join">Open my mailbox</button></li></ol>
+</section>
+</main>
+<script>{
+const $=i=>document.getElementById(i);
+/* ---------- stationery pieces (shared with the preview) ---------- */
+const stamp=(c,art)=>`<svg viewBox="0 0 46 56" aria-hidden="true"><rect x="1" y="1" width="44" height="54" fill="#f4f1e8" stroke="#f4f1e8" stroke-width="2" stroke-dasharray="2.6 1.8"/><rect x="5" y="5" width="36" height="46" fill="${c}"/><g fill="none" stroke="#f4f1e8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.1">${art}</g></svg>`;
+const S={
+ fern:['Fern',stamp('#56695c','<path d="M23 46Q22 28 25 11"/>'+[0,1,2,3,4,5].map(i=>{const y=40-i*5,w=11-i*1.5;return`<path d="M23 ${y}q-${w/2}-1-${w}-6M23 ${y}q${w/2}-1 ${w}-6"/>`}).join(''))],
+ moon:['Moon',stamp('#4a5468','<path d="M27 14a10 10 0 1 0 6 16A11 11 0 0 1 27 14z" fill="#f4f1e8"/><path d="M9 41h28M13 44.500h20M18 48h10"/>')],
+ hills:['Hills',stamp('#7b6470','<circle cx="29" cy="18" r="4.500"/><path d="M5 34q9-12 17-4t19-5M5 40q10-9 19-3t17-4M5 46q11-7 20-2t16-3"/>')],
+ swallow:['Swallow',stamp('#6d6a5c','<path d="M9 20q9 0 13 6 5-9 14-11-6 5-7 13 4 3 8 3-5 3-10 1-4 4-13 11 5-7 6-12-3-7-11-11z" fill="#f4f1e8"/>')]};
+const P={plain:'Plain',border:'Bordered',lined:'Lined',tinted:'Tinted'},F={hand:'Pen',script:'Script',type:'Typewriter',book:'Print'};
+const fill=(id,n,o)=>$(id).innerHTML=Object.entries(o).map(([k,v])=>`<label><input type="radio" name="${n}" id="${n}-${k}" value="${k}" ${Array.isArray(v)?`aria-label="${v[0]}"`:''}>${Array.isArray(v)?v[1]:`<span>${v}</span>`}</label>`).join('');
+fill('ps','p',P);fill('fs','f',F);fill('ss','s',S);
+fill('ks','k',{plain:'Plain',photo:'Photo'});fill('zs','z',{fill:'Fill the front',whole:'Whole photo'});
+for(const p of document.querySelectorAll('.paper')){const g=document.createElement('div');g.className='rules';g.innerHTML=Array.from({length:16},(_,i)=>`<i style="top:calc(${i+1}*var(--lh) - 2px)"></i>`).join('');p.prepend(g)}
+const on=n=>document.querySelector(`[name=${n}]:checked`).value;
+const DAYS=4,DAY=864e5,day=(t,o)=>new Date(t).toLocaleDateString(undefined,o||{month:'long',day:'numeric'});
+const esc=s=>String(s);
+/* ---------- local storage helpers ---------- */
+const read=(k,v)=>{try{const x=localStorage.getItem(k);return x==null?v:JSON.parse(x)}catch{return v}};
+const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
+/* ---------- GitHub transport ----------
+   Every person shares one PRIVATE repo named letters--<login>--<login> (the two usernames,
+   lower-case, in alphabetical order). Letters are small JSON files committed under l/.
+   A classic token with the "repo" scope, kept on this device only, does all the work. */
+let token=localStorage.getItem('letters.token')||'';
+let me=(localStorage.getItem('letters.me')||'').toLowerCase();
+const PFX='letters--';
+const api=async(path,opts={})=>{
+  const r=await fetch('https://api.github.com'+path,{...opts,headers:{'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(token?{'Authorization':'Bearer '+token}:{}),...(opts.headers||{})}});
+  return r};
+const b64=str=>{const b=new TextEncoder().encode(str);let s='';for(let i=0;i<b.length;i+=0x2000)s+=String.fromCharCode(...b.subarray(i,i+0x2000));return btoa(s)};
+const unb64=c=>{const bin=atob(c.replace(/\s/g,''));const a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new TextDecoder().decode(a)};
+const repoName=(a,b)=>PFX+[a.toLowerCase(),b.toLowerCase()].sort().join('--');
+const otherOf=name=>{if(!name.startsWith(PFX))return null;const parts=name.slice(PFX.length).split('--');if(parts.length!==2)return null;const o=parts.find(x=>x!==me);return parts.includes(me)&&o&&o!==me?o:null};
+class AuthError extends Error{}
+const checkToken=async t=>{const r=await fetch('https://api.github.com/user',{headers:{'Authorization':'Bearer '+t,'Accept':'application/vnd.github+json'}});if(r.status===401)throw new AuthError('bad');if(!r.ok)throw new Error('GitHub said no ('+r.status+')');const login=(await r.json()).login;if(!login)throw new AuthError('no login');return login};
+/* accept any pending invitations to letters-- repos; fall back to a link if the API won't */
+let needAccept=[];
+const acceptInvites=async()=>{needAccept=[];const r=await api('/user/repository_invitations?per_page=100');if(!r.ok)return;const inv=await r.json();
+  for(const v of inv){if(!v?.repository?.name?.startsWith(PFX))continue;const a=await api('/user/repository_invitations/'+v.id,{method:'PATCH'});if(!a.ok)needAccept.push({full:v.repository.full_name,url:v.html_url||('https://github.com/'+v.repository.full_name+'/invitations')})}};
+const listMailboxes=async()=>{const out=[];for(let page=1;page<=5;page++){const r=await api('/user/repos?per_page=100&affiliation=owner,collaborator&sort=full_name&page='+page);if(!r.ok)break;const rs=await r.json();for(const repo of rs){const o=otherOf(repo.name);if(o)out.push({full:repo.full_name,owner:repo.full_name.split('/')[0].toLowerCase(),other:o})}if(rs.length<100)break}
+  const seen={};return out.filter(m=>seen[m.full]?false:(seen[m.full]=1))};
+const joined=async m=>{if(m.owner!==me)return true;const r=await api('/repos/'+m.full+'/collaborators/'+m.other);return r.status===204};
+const makeMailbox=async login=>{const name=repoName(me,login);
+  const c=await api('/user/repos',{method:'POST',body:JSON.stringify({name,private:true,auto_init:true,description:'A private letters mailbox. Please keep it private.'})});
+  if(!c.ok&&c.status!==422)throw new Error('Could not make the mailbox ('+c.status+')');
+  const inv=await api('/repos/'+me+'/'+name+'/collaborators/'+login,{method:'PUT',body:JSON.stringify({permission:'push'})});
+  if(!inv.ok&&inv.status!==204)throw new Error('Could not invite them ('+inv.status+')');
+  return me+'/'+name};
+const letterCache=k=>read('letters.msg.'+k,null);
+const loadLetters=async box=>{const out=[];for(const m of box){const r=await api('/repos/'+m.full+'/contents/l?per_page=100');if(r.status===404)continue;if(!r.ok)continue;const files=await r.json();if(!Array.isArray(files))continue;
+  for(const file of files){if(!file.name.endsWith('.json'))continue;const id=m.full+'/'+file.name;let data=letterCache(file.sha);
+    if(!data){const g=await api('/repos/'+m.full+'/contents/'+file.path+'?ref=HEAD');if(!g.ok)continue;const j=await g.json();try{data=JSON.parse(unb64(j.content))}catch{continue}keep('letters.msg.'+file.sha,data)}
+    out.push(toLetter(id,m,data,file.sha))}}
+  return out};
+const nameFor=login=>{const p=folk.find(x=>x.g&&x.g.toLowerCase()===login.toLowerCase());return p?p.n:login};
+const toLetter=(id,m,d,sha)=>{const fromLogin=(d.fromLogin||'').toLowerCase();const dir=fromLogin===me?'sent':'got';
+  return{id,repo:m.full,other:m.other,sha:sha||'',dir,sent:+d.sent||0,to:String(d.to||''),from:dir==='got'?(String(d.from||'')||nameFor(m.other)):String(d.from||''),who:dir==='sent'?(d.who||nameFor(m.other)):nameFor(m.other),
+    pages:Array.isArray(d.pages)?d.pages.map(x=>({t:String(x?.t??''),c:!!x?.c,sep:String(x?.sep??'')})):[{t:'',c:false,sep:''}],
+    p:d.p||'plain',f:d.f||'hand',s:d.s||'fern',k:d.k==='photo'?'photo':'plain',z:d.z==='whole'?'whole':'fill',pos:Array.isArray(d.pos)&&d.pos.length===2?d.pos:[50,50],photo:typeof d.photo==='string'?d.photo:''}};
+const sendLetter=async(m,d)=>{const path='l/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.json';
+  const r=await api('/repos/'+m.full+'/contents/'+path,{method:'PUT',body:JSON.stringify({message:'A letter',content:b64(JSON.stringify(d))})});
+  if(!r.ok)throw new Error('The letter could not be sent ('+r.status+')');let sha='';try{sha=(await r.json())?.content?.sha||''}catch{}if(sha)keep('letters.msg.'+sha,d);return{id:m.full+'/'+path,sha}};
+/* ---------- people (friendly names live on this device) ---------- */
+let folk=read('letters.people',[]);if(!Array.isArray(folk))folk=[];
+let box=[];            /* mailboxes discovered on GitHub */
+let letters=[];        /* every letter loaded */
+let seen=read('letters.seen',{});
+/* ---------- the rest is the writing / reading UI, same as the preview ---------- */
+const MAX=10;
+let pages=[{t:'',c:false,sep:''}],cur=1,photo='',pos=[50,50],gone=null,stale=true;
+const get=()=>({who:$('who').value,to:$('to').value,from:$('from').value,pages,p:on('p'),f:on('f'),s:on('s'),k:on('k'),z:on('z'),pos});
+const saveDraft=()=>keep('letters.draft',{...get(),photo});
+const pickWho=v=>{const ok=folk.filter(p=>p.ok);$('who').replaceChildren(new Option(ok.length?'Choose someone':'Add someone first',''),...folk.map(p=>{const o=new Option(p.n+(p.ok?'':' (not joined yet)'),p.n);o.disabled=!p.ok;return o}));$('who').value=ok.some(p=>p.n===v)?v:''};
+const say=t=>$('say').textContent=t;
+const fits=(t,n)=>{const m=$('ruler');m.style.setProperty('--n',n);m.value=t;return m.scrollHeight<=m.clientHeight+8};
+const split=(t,first)=>{const out=[];for(;;){const n=first&&!out.length?12:14,c=out.length>0;
+  if(fits(t,n)||out.length>60){out.push({t,c,sep:''});return out}
+  let lo=1,hi=t.length;while(lo<hi){const m=(lo+hi+1)>>1;fits(t.slice(0,m),n)?lo=m:hi=m-1}
+  let k=lo;if(!/\s/.test(t[k])){while(k>0&&!/\s/.test(t[k]))k--}
+  if(k>0){out.push({t:t.slice(0,k),c,sep:t[k]});t=t.slice(k+1)}else{out.push({t:t.slice(0,lo),c,sep:''});t=t.slice(lo)}}};
+const run=i=>{let a=i,b=i;while(a>0&&pages[a].c)a--;while(pages[b+1]?.c)b++;return[a,b]};
+const join=(a,b)=>pages.slice(a,b+1).map((p,i)=>p.t+(a+i<b?p.sep:'')).join('');
+const reflow=()=>{const out=[];for(let i=0;i<pages.length;){const[a,b]=run(i);out.push(...split(join(a,b),a===0));i=b+1}pages=out;stale=false};
+const tabs=(el,n,at,go,add)=>{el.replaceChildren(...['Front',...Array.from({length:n},(_,i)=>i+1)].map((x,i)=>{const b=document.createElement('button'),t=document.createElement('span');t.textContent=x;b.append(t);if(i)b.setAttribute('aria-label','Page '+i);if(i===at)b.setAttribute('aria-current','page');b.onclick=()=>go(i);return b}));
+  if(add&&n<MAX){const b=document.createElement('button');b.className='add';b.id='add';b.textContent='Add a page';b.onclick=()=>{gone=null;pages.push({t:'',c:false,sep:''});open(pages.length);saveDraft();$('body').focus()};el.append(b)}};
+const front=(boxEl,img,l)=>{const has=l.k==='photo'&&!!l.photo;boxEl.className='paper face'+(has?' '+l.z:'');boxEl.dataset.p=l.p;img.hidden=!has;if(has){if(img.src!==l.photo)img.src=l.photo;img.style.objectPosition=l.pos[0]+'% '+l.pos[1]+'%'}else img.removeAttribute('src');return has};
+const look=()=>{$('paper').dataset.p=on('p');$('paper').dataset.f=on('f');const has=front($('face'),$('fi'),{...get(),photo}),want=on('k')==='photo';$('photo').hidden=!want;$('zs').hidden=!has;$('libt').textContent=photo?'Choose another photo':'Choose a photo';
+  const drag=has&&on('z')==='fill';if(drag){$('face').tabIndex=0;$('face').setAttribute('role','group');$('face').setAttribute('aria-label','Front photo. Drag it, or use the arrow keys, to choose what shows.')}else for(const a of['tabindex','role','aria-label'])$('face').removeAttribute(a)};
+const open=i=>{cur=i;const f=i===0;$('face').hidden=!f;$('paper').hidden=f;if(!f&&stale){reflow();cur=Math.min(cur,pages.length)}
+  const n=pages.length;tabs($('tabs'),n,cur,open,true);$('undo').hidden=!gone;$('drop').hidden=f||n===1;
+  if(f){look();const has=on('k')==='photo'&&photo;say(gone?'Page removed.':!has?'The front is plain.':on('z')==='fill'?'Drag the photo to choose what shows.':'The whole photo shows.');return}
+  $('dear').hidden=cur!==1;$('sign').hidden=cur!==n;$('body').style.setProperty('--n',cur===1?12:14);$('body').setAttribute('aria-label',`Page ${cur} of your letter`);
+  if($('body').value!==pages[cur-1].t)$('body').value=pages[cur-1].t;$('num').textContent=n>1?cur:'';say(gone?'Page removed.':n>1?`Page ${cur} of ${n}`:'')};
+const typed=()=>{const el=$('body'),i=cur-1,[a,b]=run(i),old=pages[i].t;let at=el.selectionStart;pages[i].t=el.value;for(let j=a;j<i;j++)at+=pages[j].t.length+pages[j].sep.length;
+  const out=split(join(a,b),a===0);if(pages.length-(b-a+1)+out.length>MAX&&out.length>b-a+1){pages[i].t=old;el.value=old;say(`That's the last page. A letter holds ${MAX}.`);return}
+  gone=null;pages.splice(a,b-a+1,...out);let j=a;while(j<a+out.length-1&&at>pages[j].t.length){at-=pages[j].t.length+pages[j].sep.length;j++}
+  const before=el.value;open(j+1);if(j!==i||el.value!==before)el.setSelectionRange(Math.max(0,at),Math.max(0,at));saveDraft()};
+$('body').addEventListener('input',e=>{if(!e.isComposing)typed()});
+$('body').addEventListener('compositionend',typed);
+$('body').addEventListener('keydown',e=>{const el=$('body');if(e.key!=='Backspace'||e.isComposing||el.selectionStart||el.selectionEnd||cur<2)return;e.preventDefault();const i=cur-1,q=pages[i-1];let at=q.t.length;
+  if(pages[i].c){if(q.sep)q.sep='';else{q.t=q.t.slice(0,-1);at--}open(i);el.setSelectionRange(at,at);typed();return}
+  if(!pages[i].t)pages.splice(i,1);open(i);el.setSelectionRange(at,at);saveDraft()});
+$('drop').onclick=()=>{const i=cur-1;gone=JSON.stringify([pages,cur]);if(pages[i+1]?.c&&!pages[i].c)pages[i+1].c=false;pages.splice(i,1);reflow();open(Math.min(cur,pages.length));saveDraft()};
+$('undo').onclick=()=>{[pages,cur]=JSON.parse(gone);gone=null;stale=true;open(cur);saveDraft()};
+const putDraft=l=>{if('who'in l)pickWho(l.who);$('to').value=typeof l.to==='string'?l.to:'';$('from').value=typeof l.from==='string'?l.from:(l.from===undefined?(localStorage.getItem('letters.signature')||''):'');
+  if(Array.isArray(l.pages)&&l.pages.length)pages=l.pages.map((p,i)=>({t:String(p?.t??''),c:i>0&&!!p?.c,sep:String(p?.sep??'')}));else pages=[{t:'',c:false,sep:''}];
+  photo=typeof l.photo==='string'&&/^data:image\/jpeg;/.test(l.photo)?l.photo:'';
+  if(Array.isArray(l.pos)&&l.pos.length===2&&l.pos.every(Number.isFinite))pos=l.pos;else pos=[50,50];
+  for(const[k,o]of[['p',P],['f',F],['s',S],['k',{plain:1,photo:1}],['z',{fill:1,whole:1}]])$(k+'-'+(Object.hasOwn(o,l[k])?l[k]:Object.keys(o)[0])).checked=true;look();stale=true;open(1)};
+const show=id=>{$('main').hidden=id==='setup'?false:false;for(const s of['write','sent','read','box','people','setup'])$(s).hidden=s!==id;
+  $('nav').hidden=!token;$('nref').hidden=!token;for(const[b,a]of[['nw',id==='write'],['nb',/box|sent|read/.test(id)],['np',/people|setup/.test(id)]])a?$(b).setAttribute('aria-current','page'):$(b).removeAttribute('aria-current');scrollTo(0,0)};
+document.addEventListener('change',e=>{const n=e.target.name;if(!/^[pfskz]$/.test(n||''))return;look();if(n==='f'){stale=true;document.fonts.load('20px '+getComputedStyle($('paper')).fontFamily).catch(()=>{}).then(()=>{stale=true;open(cur||1);saveDraft()})}if(n==='k'||n==='z')open(0);if(n==='p'&&on('p')==='lined'&&!cur)open(1);saveDraft()});
+$('to').addEventListener('input',saveDraft);
+$('from').addEventListener('input',()=>{localStorage.setItem('letters.signature',$('from').value);saveDraft()});
+const take=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;open(0);say('Adding the photo…');const u=URL.createObjectURL(file);
+  try{const im=new Image();im.src=u;await im.decode();const k=Math.min(1,1200/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);photo=c.toDataURL('image/jpeg',.8);pos=[50,50];saveDraft();open(0)}
+  catch{say("That file couldn't be opened as a photo. Try a JPEG or PNG.")}finally{URL.revokeObjectURL(u)}};
+$('lib').onchange=$('shot').onchange=take;
+const nudge=(dx,dy)=>{const f=$('face'),im=$('fi');if(!im.naturalWidth||!f.classList.contains('fill'))return;const W=f.clientWidth,H=f.clientHeight,k=Math.max(W/im.naturalWidth,H/im.naturalHeight);pos=[[dx,im.naturalWidth*k-W],[dy,im.naturalHeight*k-H]].map(([mv,over],i)=>over>1?Math.min(100,Math.max(0,pos[i]-mv/over*100)):pos[i]);im.style.objectPosition=pos[0]+'% '+pos[1]+'%'};
+let hold=null;
+$('fi').onload=()=>{const im=$('fi');$('face').style.touchAction=im.naturalWidth/im.naturalHeight>100/141.6?'pan-y':'pan-x'};
+$('face').onpointerdown=e=>{if(!$('face').classList.contains('fill'))return;hold=[e.clientX,e.clientY];try{$('face').setPointerCapture(e.pointerId)}catch{}};
+$('face').onpointermove=e=>{if(!hold)return;nudge(e.clientX-hold[0],e.clientY-hold[1]);hold=[e.clientX,e.clientY]};
+$('face').onpointerup=$('face').onpointercancel=()=>{if(hold){hold=null;saveDraft()}};
+$('face').onkeydown=e=>{const m={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]}[e.key];if(m){e.preventDefault();nudge(...m);saveDraft()}};
+/* ---------- keepsake box ---------- */
+const due=l=>{const d=new Date(l.sent);d.setHours(0,0,0,0);d.setDate(d.getDate()+DAYS);return d};
+const here=l=>l.dir==='sent'||!!seen[l.id]?.open||Date.now()>=due(l);
+const opened=l=>l.dir==='sent'||!!seen[l.id]?.open;
+const mark=(l,o)=>{seen[l.id]={...seen[l.id],...o};keep('letters.seen',seen);count()};
+const saveList=()=>keep('letters.list',letters.map(l=>({id:l.id,repo:l.repo,other:l.other,sha:l.sha})));
+const loadSaved=()=>read('letters.list',[]).map(e=>{const d=letterCache(e.sha);return d?toLetter(e.id,{full:e.repo,other:e.other},d,e.sha):null}).filter(Boolean);
+const all=()=>letters.slice().sort((a,b)=>b.sent-a.sent);
+const count=()=>{const n=all().filter(l=>here(l)&&!opened(l)).length;$('new').hidden=!n;$('new').textContent=n;$('nb').setAttribute('aria-label','Keepsake box'+(n?`, ${n} to open`:''));return n};
+const backSvg=()=>`<svg class="back" viewBox="0 0 300 200" aria-hidden="true">${$('backside').querySelector('svg').innerHTML.replace(/ id="wi"/,'')}</svg>`;
+const initial=l=>([...String(l.dir==='sent'?(l.who||l.to):l.from).trim()][0]||'').toUpperCase();
+const face=(el,l,back)=>{if(back){el.innerHTML=backSvg();el.querySelector('text').textContent=initial(l);return el}
+  const st=Object.hasOwn(S,l.s)?S[l.s][1]:'';
+  el.innerHTML=`<span class="who"></span><span class="st">${st}</span><svg class="mark" viewBox="0 0 150 80" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="40" cy="40" r="31"/><circle cx="40" cy="40" r="20"/>${[24,35,46,57].map(y=>`<path d="M76 ${y}q9-6 18 0t18 0 18 0 18 0"/>`).join('')}<g fill="currentColor" stroke="none" text-anchor="middle" font-family="EB Garamond,Georgia,serif"><text x="40" y="40" font-size="11">${day(l.sent,{month:'short',day:'numeric'})}</text><text x="40" y="51" font-size="9">${new Date(l.sent).getFullYear()}</text></g></svg>`;
+  el.querySelector('.who').textContent=l.dir==='sent'?(l.who||l.to||'You'):l.from;return el};
+const item=l=>{const ready=here(l),b=document.createElement(ready?'button':'div'),h=document.createElement('span'),e=document.createElement('span'),w=document.createElement('b'),n=document.createElement('small');b.className='item';h.className='hold';e.className='env ev';
+  if(ready&&opened(l)&&l.k==='photo'&&l.photo){const p=document.createElement('span');p.className='peek';p.style.backgroundImage=`url("${l.photo}")`;h.append(p)}
+  face(e,l,ready&&!opened(l));h.append(e);w.textContent=l.dir==='sent'?'To '+(l.who||l.to||'someone'):'From '+(l.from||'someone');
+  n.textContent=!ready?'Arrives '+day(due(l),{weekday:'long',month:'long',day:'numeric'}):opened(l)?day(l.sent,{month:'long',day:'numeric',year:'numeric'}):'Arrived. Tap to open.';
+  b.append(h,w,n);if(ready)b.onclick=()=>opened(l)?openLetter(l):arrive(l);return b};
+const openBox=()=>{const a=all(),way=a.filter(l=>!here(l)),n=count(),who=l=>l.dir==='sent'?(l.who||l.to):l.from,dir=on('d'),was=$('whom').value;
+  $('bs').textContent=!folk.length?'Add someone on the People screen to start writing.':n?(n===1?'One letter is waiting to be opened.':n+' letters are waiting to be opened.'):'Letters stay sealed until they arrive, then live here.';
+  $('wayw').hidden=!way.length;$('way').replaceChildren(...way.reverse().map(item));
+  const kept=a.filter(here),names=[...new Set(kept.map(who).filter(Boolean))].sort((x,y)=>x.localeCompare(y));
+  $('whom').replaceChildren(...['',...names].map(x=>new Option(x||'Everyone',x)));$('whom').value=names.includes(was)?was:'';const p=$('whom').value;
+  const list=kept.filter(l=>(dir==='all'||l.dir===dir)&&(!p||who(l)===p)).sort((x,y)=>opened(x)-opened(y)||y.sent-x.sent);
+  if(list.length)$('kept').replaceChildren(...list.map(item));else{const e=document.createElement('p');e.className='none';e.textContent=kept.length?'None here with this filter.':'No letters here yet.';$('kept').replaceChildren(e)}
+  show('box')};
+for(const e of document.querySelectorAll('[name=d]'))e.onchange=openBox;$('whom').onchange=openBox;
+const toBox=()=>{openBox();$('bh').focus({preventScroll:true})};
+$('nb').onclick=$('tobox').onclick=$('close').onclick=toBox;
+/* ---------- reading ---------- */
+let L=null,at=0,sure=false;
+const turn=(i,focus=true)=>{at=i;const l=L,n=l.pages.length,f=i===0;$('rface').hidden=!f;$('rp').hidden=f;tabs($('rtabs'),n,i,turn);
+  if(f)front($('rface'),$('ri'),l);else{$('rp').dataset.p=l.p;$('rp').dataset.f=l.f;$('rt').hidden=i!==1;$('rt').textContent='Dear '+l.to+',';$('rb').style.setProperty('--n',i===1?12:14);$('rb').textContent=l.pages[i-1].t;$('rf').hidden=i!==n;$('rf').textContent='From '+l.from;$('rn').textContent=n>1?i:''}
+  $('prev').disabled=f;$('next').disabled=i===n;if(focus)(f?$('rface'):$('rp')).focus({preventScroll:true})};
+const openLetter=l=>{L=l;sure=false;$('rs').textContent='';$('rh').textContent=(l.dir==='sent'?'To '+(l.who||l.to):'From '+l.from)+', sent '+day(l.sent,{month:'long',day:'numeric',year:'numeric'});$('reply').hidden=l.dir==='sent';show('read');turn(l.k==='photo'&&l.photo?0:1)};
+$('prev').onclick=()=>turn(at-1);$('next').onclick=()=>turn(at+1);
+$('read').addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&at<L.pages.length)turn(at+1);if(e.key==='ArrowLeft'&&at>0)turn(at-1)});
+/* ---------- sealing & arriving ---------- */
+const side=b=>{$('front').hidden=b;$('backside').hidden=!b};
+const blank=(to,who='')=>{photo='';gone=null;show('write');putDraft({who,to,from:localStorage.getItem('letters.signature')||'',pages:[{t:''}],k:'plain',z:'fill',p:on('p'),f:on('f'),s:on('s'),pos:[50,50]});saveDraft()};
+const begun=()=>pages.some(p=>p.t.trim())||(on('k')==='photo'&&!!photo);
+const arrive=l=>{L=l;$('sh').textContent='A letter has arrived';$('sp').textContent='Tap the seal to open it.';$('wi').textContent=initial(l);$('backside').classList.remove('open');side(true);show('sent');$('backside').focus({preventScroll:true})};
+$('go').onclick=async()=>{const l=get();if(!l.who){$('oops').textContent=folk.some(p=>p.ok)?'Choose who to send it to first.':'Add someone on the People screen first.';$('who').focus();return}
+  if(!begun()){$('oops').textContent='There’s nothing in this letter yet.';open(1);$('body').focus();return}
+  const person=folk.find(p=>p.ok&&p.n===l.who);if(!person){$('oops').textContent='That person is not set up yet.';return}
+  const data={v:1,fromLogin:me,who:person.n,to:l.to||person.n,from:l.from||'',pages:pages.map(p=>({...p})),p:l.p,f:l.f,s:l.s,k:l.k,z:l.z,pos:l.pos,photo:l.k==='photo'?photo:'',sent:Date.now()};
+  $('oops').textContent='';$('go').disabled=true;$('go').textContent='Sending…';
+  try{const{id,sha}=await sendLetter({full:person.repo},data);letters.push(toLetter(id,{full:person.repo,other:person.g},data,sha));saveList();
+    const Lx=letters[letters.length-1];face($('front'),Lx);$('sh').textContent='On its way';$('sp').textContent='Arrives '+day(due(Lx),{weekday:'long',month:'long',day:'numeric'})+'. It stays sealed until then, for both of you.';
+    blank('');side(false);show('sent');$('sh').focus();}
+  catch(err){$('oops').textContent=(err instanceof AuthError)?'Your key didn’t work. Set it up again on the People screen.':(err.message||'Something went wrong. Check your connection and try again.')}
+  finally{$('go').disabled=false;$('go').textContent='Seal the letter'}};
+$('backside').onclick=()=>{const e=$('backside');if(e.classList.contains('open'))return;e.classList.add('open');mark(L,{open:true});setTimeout(()=>{if(!$('sent').hidden)openLetter(L)},950)};
+$('nw').onclick=()=>{show('write');open(cur)};
+$('another').onclick=()=>{show('write');open(1);$('who').focus()};
+$('reply').onclick=()=>{if(begun()&&!sure){sure=true;$('rs').textContent=`You’ve already started a letter${$('to').value?' to '+$('to').value:''}. Tap Write back again to replace it.`;return}blank(L.from,L.who);$('body').focus()};
+let lastWho='';$('who').addEventListener('change',()=>{const v=$('who').value,t=$('to').value.trim();if(v&&(!t||t===lastWho)){$('to').value=v;saveDraft()}lastWho=v;$('oops').textContent=''});
+/* ---------- people ---------- */
+const invite=()=>`I've made us a private mailbox for writing slow letters. Each one takes four days to arrive, like real post.\n\nOpen ${location.origin+location.pathname.replace(/[^/]*$/,'')} and follow the steps. It takes about 15 minutes, once. My GitHub username is ${me}.`;
+let shownP='';
+const people=()=>{$('acct').textContent='';if(me){const span=document.createElement('span');span.textContent='This device is signed in as '+me+'. ';const so=document.createElement('button');so.className='link';so.textContent='Sign out';so.onclick=signOut;$('acct').replaceChildren(span,so)}
+  $('folk').replaceChildren(...folk.map(p=>{const d=document.createElement('div'),t=document.createElement('div'),b=document.createElement('b'),m=document.createElement('small');d.className='person';b.textContent=p.n;
+   const got=all().filter(l=>here(l)&&(l.dir==='sent'?(l.who||l.to):l.from)===p.n)[0];m.textContent=!p.live?'Waiting for '+p.n+' to join':(got?'Last letter '+day(got.sent):'No letters yet');t.append(b,m);d.append(t);
+   const w=document.createElement('button');w.className='quiet';
+   w.textContent='Write';w.setAttribute('aria-label','Write to '+p.n);w.onclick=()=>{show('write');if(!begun()){blank(p.n,p.n);lastWho=p.n;$('body').focus();return}pickWho(p.n);lastWho=p.n;open(1)};d.append(w);
+   if(!p.live){const x=document.createElement('div');x.className='more';const inv=document.createElement('button');inv.className='link';inv.textContent=shownP===p.n?'Hide invitation':'Show invitation';inv.setAttribute('aria-expanded',shownP===p.n);inv.onclick=()=>{shownP=shownP===p.n?'':p.n;people()};x.append(inv);
+    if(shownP===p.n){const q=document.createElement('div'),c=document.createElement('button');q.className='msg';q.textContent=invite();c.className='link';c.textContent='Copy to send';c.onclick=async()=>{try{await navigator.clipboard.writeText(invite());c.textContent='Copied'}catch{getSelection().selectAllChildren(q);c.textContent='Selected. Now copy it.'}};x.append(q,c)}d.append(x)}
+   return d}))};
+const toPeople=()=>{people();show('people');$('ph').focus({preventScroll:true})};
+$('np').onclick=toPeople;$('tosetup').onclick=()=>{show('setup');$('uh').focus({preventScroll:true})};
+$('addf').onsubmit=async e=>{e.preventDefault();const n=$('pn').value.trim(),g=$('pg').value.trim().replace(/^@/,'');
+  const bad=!n?['pn','Add a name first.']:folk.some(p=>p.n.toLowerCase()===n.toLowerCase())?['pn','You already have someone called '+n+'.']:!/^[a-z\d](?:-?[a-z\d])*$/i.test(g)?['pg','A GitHub username has only letters, numbers and single dashes.']:g.toLowerCase()===me?['pg','That’s your own username.']:folk.some(p=>p.g&&p.g.toLowerCase()===g.toLowerCase())?['pg','That person already has a mailbox.']:null;
+  if(bad){$('pe').textContent=bad[1];$(bad[0]).focus();return}
+  $('addb').disabled=true;$('pe').textContent='Making their mailbox on GitHub…';
+  try{const repo=await makeMailbox(g);folk.push({n,g,repo,ok:true});keep('letters.people',folk);shownP=n;$('addf').reset();$('pe').textContent=n+'’s mailbox is ready. Send them the invitation below.';pickWho($('who').value);people()}
+  catch(err){$('pe').textContent=(err instanceof AuthError)?'Your key didn’t work. Set it up again below.':(err.message||'Could not reach GitHub. Check your connection.')}
+  finally{$('addb').disabled=false}};
+/* ---------- sign in / sync ---------- */
+const signOut=()=>{for(const k of['letters.token','letters.me','letters.list','letters.people','letters.seen'])localStorage.removeItem(k);token='';me='';letters=[];box=[];folk=[];seen={};show('setup');$('uh').focus()};
+$('join').onclick=async()=>{const t=$('kx').value.trim();if(!t){$('ke').textContent='Paste your key first.';return}
+  $('join').disabled=true;$('ke').textContent='Checking your key…';
+  try{const login=await checkToken(t);token=t;me=login.toLowerCase();localStorage.setItem('letters.token',t);localStorage.setItem('letters.me',me);$('kx').value='';$('ke').textContent='';await sync();if(folk.length)toBox();else toPeople()}
+  catch(err){$('ke').textContent=(err instanceof AuthError)?'That key wasn’t accepted. Copy it again from the key page.':(err.message||'Could not reach GitHub. Check your connection.')}
+  finally{$('join').disabled=false}};
+$('nref').onclick=async()=>{$('nref').textContent='Checking…';$('nref').disabled=true;try{await sync();if(!$('box').hidden)openBox()}catch{}finally{$('nref').textContent='Check for letters';$('nref').disabled=false}};
+const mergeFolk=async()=>{ /* make sure every discovered mailbox has a person entry, and mark joined */
+  for(const m of box){let p=folk.find(x=>x.g&&x.g.toLowerCase()===m.other);if(!p){p={n:m.other,g:m.other,repo:m.full,ok:false};folk.push(p)}p.repo=m.full;
+    p.ok=true;try{p.live=(m.owner!==me)?true:await joined(m)}catch{p.live=!!p.live}}
+  keep('letters.people',folk)};
+let syncing=null;
+const sync=async()=>{if(syncing)return syncing;syncing=(async()=>{
+  if(!token)throw new AuthError('no token');
+  if(!me){me=(await checkToken(token)).toLowerCase();localStorage.setItem('letters.me',me)}
+  try{await acceptInvites()}catch{}
+  box=await listMailboxes();
+  await mergeFolk();
+  const loaded=await loadLetters(box);const byId={};for(const l of loaded)byId[l.id]=l;
+  for(const l of letters)if(!byId[l.id]&&l.dir==='sent')byId[l.id]=l; /* keep a just-sent letter visible */
+  letters=Object.values(byId);saveList();
+  count();pickWho($('who').value);
+})().finally(()=>{syncing=null});return syncing};
+/* ---------- boot ---------- */
+const boot=async()=>{
+  const d=read('letters.draft',{});putDraft(d&&d.pages?d:{from:localStorage.getItem('letters.signature')||''});
+  if(me){letters=loadSaved();count()}
+  document.fonts.ready.then(()=>{stale=true;if(!$('write').hidden)open(cur)});
+  $('splash').hidden=true;$('main').hidden=false;
+  if(!token){show('setup');return}
+  show('box');$('bs').textContent='Opening your letters…';
+  try{await sync();if(folk.length)openBox();else toPeople()}
+  catch(err){if(err instanceof AuthError){show('setup');$('ke').textContent='Please set your key up again.'}else{openBox();$('bs').textContent='Couldn’t reach GitHub just now. Your kept letters are shown; tap “Check for letters” when you’re back online.'}}
+};
+boot();
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}</script></body></html>

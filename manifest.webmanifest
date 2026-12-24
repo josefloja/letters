@@ -1,0 +1,15 @@
+{
+  "name": "Letters",
+  "short_name": "Letters",
+  "description": "Write slow letters to a few people. Each takes four days to arrive, like real post.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#a9b3a8",
+  "theme_color": "#a9b3a8",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
