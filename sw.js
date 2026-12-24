@@ -1,7 +1,7 @@
 /* Lets Letters open without internet. It keeps a copy of the app's own files on the device and
    opens from that copy, quietly fetching a newer version for next time. Your letters are not kept
    here; they live in your GitHub mailboxes and are fetched fresh when you are online. */
-const CACHE = 'letters-app-v3';
+const CACHE = 'letters-app-v4';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 const FONTS = 'fonts-v1';
 const url = f => new URL(f, self.registration.scope).href;

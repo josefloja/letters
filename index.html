@@ -3,12 +3,12 @@
 <title>Letters</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Write slow letters to a few people. Each takes four days to arrive, like real post.">
-<meta name="theme-color" content="#a9b3a8">
+<meta name="theme-color" content="#a2b89b">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=EB+Garamond:wght@400;500&family=Figtree:wght@400;500&family=Caveat:wght@500&family=Satisfy&family=Barlow+Condensed&family=Newsreader&display=swap">
 <style>
-:root{--desk:#a9b3a8;--ink:#222c28;--soft:#3b4742;--rule:#22302a55;--paper:#f7f6f1;--pen:#26323d;--env:#e9e6dc;--env2:#dcd8cb;--env3:#cfcabb;--wax:#6b2f38;--wax2:#85424b;--btn:#26322d;--bt:#f5f4ee;--ui:"Figtree",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--fs:18px;color-scheme:light}
+:root{--desk:#a2b89b;--ink:#222c28;--soft:#3b4742;--rule:#22302a55;--paper:#f7f6f1;--pen:#26323d;--env:#e9e6dc;--env2:#dcd8cb;--env3:#cfcabb;--wax:#883a44;--wax2:#9d4e58;--btn:#26322d;--bt:#f5f4ee;--ui:"Figtree",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--fs:18px;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--desk);color:var(--ink);font:var(--fs)/1.5 var(--ui);overflow-x:clip}
@@ -23,8 +23,8 @@ p{margin:0}
 #wsub{color:var(--soft);margin-bottom:10px}
 .stage{container-type:inline-size;width:100%;max-width:440px;margin:0 auto}
 .paper{--lh:7.6cqw;background:var(--paper);color:var(--pen);height:141.6cqw;padding:10cqw 9cqw;border-radius:1px;box-shadow:0 1px 2px #0003,0 14px 34px -10px #0005;line-height:var(--lh);position:relative;overflow:hidden}
-.paper[data-p=border]::before{content:"";position:absolute;inset:3cqw;border:1px solid var(--wax);outline:1px solid var(--wax);outline-offset:-4px;opacity:.55;pointer-events:none}
-.paper[data-p=corners]::before{content:"";position:absolute;inset:5cqw;pointer-events:none;opacity:.6;background:linear-gradient(var(--wax),var(--wax)) 0 0/6cqw 1.5px,linear-gradient(var(--wax),var(--wax)) 0 0/1.5px 6cqw,linear-gradient(var(--wax),var(--wax)) 100% 0/6cqw 1.5px,linear-gradient(var(--wax),var(--wax)) 100% 0/1.5px 6cqw,linear-gradient(var(--wax),var(--wax)) 0 100%/6cqw 1.5px,linear-gradient(var(--wax),var(--wax)) 0 100%/1.5px 6cqw,linear-gradient(var(--wax),var(--wax)) 100% 100%/6cqw 1.5px,linear-gradient(var(--wax),var(--wax)) 100% 100%/1.5px 6cqw;background-repeat:no-repeat}
+.paper[data-p=border]:not(.face)::before{content:"";position:absolute;inset:3cqw;border:1px solid var(--wax);outline:1px solid var(--wax);outline-offset:-4px;opacity:.55;pointer-events:none}
+.paper[data-p=corners]:not(.face)::before{content:"";position:absolute;inset:5cqw;pointer-events:none;opacity:.6;background:linear-gradient(var(--wax),var(--wax)) 0 0/6cqw 1.5px,linear-gradient(var(--wax),var(--wax)) 0 0/1.5px 6cqw,linear-gradient(var(--wax),var(--wax)) 100% 0/6cqw 1.5px,linear-gradient(var(--wax),var(--wax)) 100% 0/1.5px 6cqw,linear-gradient(var(--wax),var(--wax)) 0 100%/6cqw 1.5px,linear-gradient(var(--wax),var(--wax)) 0 100%/1.5px 6cqw,linear-gradient(var(--wax),var(--wax)) 100% 100%/6cqw 1.5px,linear-gradient(var(--wax),var(--wax)) 100% 100%/1.5px 6cqw;background-repeat:no-repeat}
 .rules{display:none;position:absolute;inset:10cqw 9cqw;pointer-events:none}
 .rules i{position:absolute;left:0;right:0;border-top:1px solid var(--pen);opacity:.2}
 .paper[data-p=dotted]:not(.face){background-image:radial-gradient(color-mix(in srgb,var(--pen) 22%,transparent) 1px,transparent 1.5px);background-size:var(--lh) var(--lh);background-position:9.5cqw 10.5cqw}
@@ -67,7 +67,7 @@ div.text{overflow:visible}
 .pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
 .pick:focus-within{outline:2px solid var(--ink)}
 fieldset{border:0;border-top:1px solid var(--rule);margin:0;padding:10px 0 12px}
-legend{float:left;width:100%;color:var(--soft);padding:0;font-size:15px}
+legend{float:left;width:100%;color:var(--soft);padding:0;font-size:15px}#wc1 legend{font-size:19px;color:var(--ink)}
 .opts{clear:both;display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
 .opts label{position:relative;display:flex;align-items:center;min-height:44px;cursor:pointer}
 .opts input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
@@ -98,13 +98,13 @@ button.quiet{background:none;color:var(--ink);border-color:var(--rule)}
 .env.ev{container-type:inline-size;color:var(--pen)}
 .ev .who{position:absolute;left:24%;right:12%;top:54%;font:7.2cqw/1.25 "Satisfy",cursive;text-align:left;overflow-wrap:anywhere;max-height:40%;overflow:hidden}
 .ev .st{position:absolute;right:5%;top:7%;width:15%}.ev .st svg{display:block;width:100%}
-.ev .mark{position:absolute;right:13%;top:5%;width:34%;opacity:.72}
+.ev .mark{position:absolute;right:13%;top:4%;width:44%;opacity:.82}
 .ev .back{position:absolute;inset:0;width:100%;height:100%}
 #nav{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;padding:4px 20px;border-bottom:1px solid var(--rule)}
 #nav button{min-height:46px;padding:0;background:none;border:0;color:var(--soft);font-weight:400}
 #nav span{border-bottom:1px solid transparent}#nav [aria-current] span{border-color:currentColor;color:var(--ink)}
 #nav #new{color:#fff;display:inline-block;margin-left:7px;min-width:22px;padding:0 6px;border-radius:11px;background:var(--wax);font-size:15px;line-height:22px;text-align:center}
-#nref{margin-left:auto;font-size:16px}
+#nav #nref{margin-left:auto;align-self:center;min-height:36px;padding:0 14px;font-size:15px;color:var(--ink);background:none;border:1px solid var(--rule);border-radius:2px;font-weight:500}
 #box h2{font-size:23px;font-weight:400;line-height:1.2;margin:0}
 #box header{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;min-height:52px;border-top:1px solid var(--rule);margin-top:32px}
 #box header h2{margin-right:auto}
@@ -122,7 +122,7 @@ select{font:inherit;font-size:16px;min-height:44px;max-width:170px;padding:0 6px
 option{color:#222;background:#fff}
 .person{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:14px 0;border-top:1px solid var(--rule)}
 .person b{display:block;font-weight:500;font-size:20px;line-height:1.25;overflow-wrap:anywhere}.person small{display:block;font-size:15px;color:var(--soft)}
-.person button{min-height:44px;padding:0 18px}
+.person button{min-height:44px;padding:0 18px}.acts{display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.person .edit{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center}.person .edit input{flex:1;min-width:150px;min-height:44px;padding:0 12px;font-size:17px;border:1px solid var(--rule);border-radius:2px;background:var(--paper);color:var(--ink)}.person .edit small{flex-basis:100%;color:var(--wax)}
 .more{grid-column:1/-1}.more .link{margin-right:20px}
 #people,#setup{max-width:600px;margin:auto}
 #people form{border-top:1px solid var(--rule);margin-top:8px;padding-top:20px}
@@ -139,11 +139,11 @@ option{color:#222;background:#fff}
 #splash{position:fixed;inset:0;display:grid;place-items:center;background:var(--desk);color:var(--soft);z-index:5}
 </style></head><body>
 <div id="splash">Opening your letters…</div>
-<nav id="nav" aria-label="Main" hidden><button id="nw"><span>Write</span></button><button id="nb"><span>Keepsake box</span><span id="new" hidden></span></button><button id="np"><span>People</span></button><button id="nref" class="link" hidden>Check for letters</button></nav>
+<nav id="nav" aria-label="Main" hidden><button id="nw"><span>Write</span></button><button id="nb"><span>Keepsake box</span><span id="new" hidden></span></button><button id="np"><span>People</span></button><button id="nref" hidden>Check for letters</button></nav>
 <main hidden id="main">
 <section id="write">
  <div id="wbar"></div>
- <h1 id="whead" tabindex="-1">Who is it for?</h1>
+ <h1 id="whead" tabindex="-1">Send to</h1>
  <p id="wsub">It will take four days to arrive.</p>
  <div id="preview">
   <div class="stage">
@@ -159,7 +159,7 @@ option{color:#222;background:#fff}
   <div class="under" id="under"><span id="say" role="status"></span><button class="link" id="undo" hidden>Undo</button><button class="link" id="drop">Remove this page</button></div>
  </div>
  <div class="wc" id="wc1">
-  <fieldset><legend>Send to</legend><select id="who" aria-label="Send to" style="clear:both;width:100%;max-width:none"></select></fieldset>
+  <fieldset><legend>Choose recipient</legend><select id="who" aria-label="Send to" style="clear:both;width:100%;max-width:none"></select></fieldset>
  </div>
  <div class="wc" id="wc2" hidden>
   <fieldset><legend>Front of the letter</legend><div class="opts" id="ks"></div>
@@ -324,12 +324,12 @@ $('pnext').onclick=pnext;$('pprev').onclick=pprev;
 const swipe=(el,next,prev,guard)=>{let x,y,ok;el.addEventListener('touchstart',e=>{if(e.touches.length!==1){ok=false;return}const t=e.touches[0];x=t.clientX;y=t.clientY;ok=!(guard&&guard(e.target))},{passive:true});el.addEventListener('touchend',e=>{if(!ok)return;ok=false;const t=e.changedTouches[0],dx=t.clientX-x,dy=t.clientY-y;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5){dx<0?next():prev()}})};
 swipe(document.querySelector('#write .stage'),pnext,pprev,t=>wstep!==4||($('face').classList.contains('fill')&&$('face').contains(t)));
 let wstep=1;
-const WHEAD={1:'Who is it for?',2:'Choose the front',3:'Paper and hand',4:'Write your letter'};
+const WHEAD={1:'Send to',2:'Choose the front',3:'Paper and hand',4:'Write your letter'};
 const goStep=n=>{wstep=n;$('wmsg').textContent='';
  $('wbar').innerHTML=[1,2,3,4].map(i=>`<b${i===n?' aria-current="step"':''}>${i}</b>`).join('');
  $('whead').textContent=WHEAD[n];$('wsub').hidden=n!==1;
  for(const i of[1,2,3,4])$('wc'+i).hidden=i!==n;
- $('preview').hidden=n===1;$('pager').hidden=$('under').hidden=n!==4;$('body').readOnly=n!==4;
+ $('preview').hidden=n===1;$('pager').hidden=$('under').hidden=n!==4;$('body').readOnly=$('to').readOnly=$('from').readOnly=n!==4;
  $('wback').hidden=n===1;$('wnext').hidden=n===4;
  if(n===2)open(0);else if(n>=3){if(!cur)cur=1;open(cur)}
  try{$('whead').focus({preventScroll:true})}catch{}scrollTo(0,0)};
@@ -380,7 +380,7 @@ const backSvg=()=>`<svg class="back" viewBox="0 0 300 200" aria-hidden="true">${
 const initial=l=>([...String(l.dir==='sent'?(l.who||l.to):l.from).trim()][0]||'').toUpperCase();
 const face=(el,l,back)=>{if(back){el.innerHTML=backSvg();el.querySelector('text').textContent=initial(l);return el}
   const st=Object.hasOwn(S,l.s)?S[l.s][1]:'';
-  el.innerHTML=`<span class="who"></span><span class="st">${st}</span><svg class="mark" viewBox="0 0 150 80" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="40" cy="40" r="31"/><circle cx="40" cy="40" r="20"/>${[24,35,46,57].map(y=>`<path d="M76 ${y}q9-6 18 0t18 0 18 0 18 0"/>`).join('')}<g fill="currentColor" stroke="none" text-anchor="middle" font-family="EB Garamond,Georgia,serif"><text x="40" y="40" font-size="11">${day(l.sent,{month:'short',day:'numeric'})}</text><text x="40" y="51" font-size="9">${new Date(l.sent).getFullYear()}</text></g></svg>`;
+  el.innerHTML=`<span class="who"></span><span class="st">${st}</span><svg class="mark" viewBox="0 0 150 80" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="40" cy="40" r="36"/><circle cx="40" cy="40" r="24"/>${[22,34,46,58].map(y=>`<path d="M80 ${y}q9-6 18 0t18 0 14 0"/>`).join('')}<g fill="currentColor" stroke="none" text-anchor="middle" font-family="EB Garamond,Georgia,serif"><text x="40" y="42" font-size="15">${day(l.sent,{month:'short',day:'numeric'})}</text><text x="40" y="55" font-size="12">${new Date(l.sent).getFullYear()}</text></g></svg>`;
   el.querySelector('.who').textContent=l.dir==='sent'?(l.who||l.to||'You'):l.from;return el};
 const item=l=>{const ready=here(l),tap=ready&&l.dir!=='sent',b=document.createElement(tap?'button':'div'),h=document.createElement('span'),e=document.createElement('span'),w=document.createElement('b'),n=document.createElement('small');b.className='item';h.className='hold';e.className='env ev';
   if(ready&&opened(l)&&l.k==='photo'&&l.photo){const p=document.createElement('span');p.className='peek';p.style.backgroundImage=`url("${l.photo}")`;h.append(p)}
@@ -388,7 +388,7 @@ const item=l=>{const ready=here(l),tap=ready&&l.dir!=='sent',b=document.createEl
   n.textContent=!ready?'Arrives '+day(due(l),{weekday:'long',month:'long',day:'numeric'})+(l.dir==='sent'?(l.surprise?' · a surprise':' · they know'):''):opened(l)?day(l.sent,{month:'long',day:'numeric',year:'numeric'}):'Arrived. Tap to open.';
   b.append(h,w,n);if(tap)b.onclick=()=>opened(l)?openLetter(l):arrive(l);return b};
 const openBox=()=>{const a=all(),way=a.filter(l=>!here(l)&&(l.dir==='sent'||!l.surprise)),n=count(),who=l=>l.dir==='sent'?(l.who||l.to):l.from,dir=on('d'),was=$('whom').value;
-  $('bs').textContent=!folk.length?'Add someone on the People screen to start writing.':n?(n===1?'One letter is waiting to be opened.':n+' letters are waiting to be opened.'):'Letters stay sealed until they arrive, then live here.';
+  $('bs').textContent='';
   $('wayw').hidden=!way.length;$('way').replaceChildren(...way.reverse().map(item));
   const kept=a.filter(here),names=[...new Set(kept.map(who).filter(Boolean))].sort((x,y)=>x.localeCompare(y));
   $('whom').replaceChildren(...['',...names].map(x=>new Option(x||'Everyone',x)));$('whom').value=names.includes(was)?was:'';const p=$('whom').value;
@@ -426,16 +426,29 @@ $('go').onclick=()=>send(false);$('go2').onclick=()=>send(true);
 $('backside').onclick=()=>{const e=$('backside');if(e.classList.contains('open'))return;e.classList.add('open');mark(L,{open:true});setTimeout(()=>{if(!$('sent').hidden)openLetter(L)},950)};
 $('nw').onclick=()=>{show('write');goStep(wstep||1)};
 $('another').onclick=()=>{show('write');goStep(1);$('who').focus()};
-$('reply').onclick=()=>{if(begun()&&!sure){sure=true;$('rs').textContent=`You’ve already started a letter${$('to').value?' to '+$('to').value:''}. Tap Write back again to replace it.`;return}blank(L.from,L.who);goStep(4);$('body').focus()};
+$('reply').onclick=()=>{if(begun()&&!sure){sure=true;$('rs').textContent=`You’ve already started a letter${$('to').value?' to '+$('to').value:''}. Tap Write back again to replace it.`;return}blank(L.from,L.who);goStep(2)};
 let lastWho='';$('who').addEventListener('change',()=>{const v=$('who').value,t=$('to').value.trim();if(v&&(!t||t===lastWho)){$('to').value=v;saveDraft()}lastWho=v;$('oops').textContent=''});
 /* ---------- people ---------- */
 const invite=()=>`I've made us a private mailbox for writing slow letters. Each one takes four days to arrive, like real post.\n\nOpen ${location.origin+location.pathname.replace(/[^/]*$/,'')} and follow the steps. It takes about 15 minutes, once. My GitHub username is ${me}.`;
 let shownP='';
+const startRename=(p,i)=>{const d=$('folk').children[i];const wrap=document.createElement('div');wrap.className='edit';
+  const inp=document.createElement('input');inp.type='text';inp.value=p.n;inp.maxLength=40;inp.setAttribute('aria-label','New name for '+p.n);
+  const save=document.createElement('button');save.className='quiet';save.textContent='Save';
+  const cancel=document.createElement('button');cancel.className='link';cancel.textContent='Cancel';
+  const err=document.createElement('small');
+  const go=()=>{const nn=inp.value.trim();if(!nn){err.textContent='Enter a name.';inp.focus();return}
+   if(folk.some((q,j)=>j!==i&&q.n.toLowerCase()===nn.toLowerCase())){err.textContent='You already have someone called '+nn+'.';inp.focus();return}
+   folk[i].n=nn;keep('letters.people',folk);pickWho($('who').value);people()};
+  save.onclick=go;cancel.onclick=()=>people();inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}else if(e.key==='Escape'){people()}};
+  wrap.append(inp,save,cancel,err);d.replaceChildren(wrap);inp.focus();inp.select()};
 const people=()=>{$('acct').textContent='';if(me){const span=document.createElement('span');span.textContent='This device is signed in as '+me+'. ';const so=document.createElement('button');so.className='link';so.textContent='Sign out';so.onclick=signOut;$('acct').replaceChildren(span,so)}
-  $('folk').replaceChildren(...folk.map(p=>{const d=document.createElement('div'),t=document.createElement('div'),b=document.createElement('b'),m=document.createElement('small');d.className='person';b.textContent=p.n;
+  $('folk').replaceChildren(...folk.map((p,i)=>{const d=document.createElement('div'),t=document.createElement('div'),b=document.createElement('b'),m=document.createElement('small');d.className='person';b.textContent=p.n;
    const got=all().filter(l=>here(l)&&(l.dir==='sent'?(l.who||l.to):l.from)===p.n)[0];m.textContent=!p.live?'Waiting for '+p.n+' to join':(got?'Last letter '+day(got.sent):'No letters yet');t.append(b,m);d.append(t);
+   const acts=document.createElement('div');acts.className='acts';
    const w=document.createElement('button');w.className='quiet';
-   w.textContent='Write';w.setAttribute('aria-label','Write to '+p.n);w.onclick=()=>{show('write');if(!begun()){blank(p.n,p.n);lastWho=p.n}else{pickWho(p.n);lastWho=p.n}goStep(4);$('body').focus()};d.append(w);
+   w.textContent='Write';w.setAttribute('aria-label','Write to '+p.n);w.onclick=()=>{show('write');if(!begun()){blank(p.n,p.n);lastWho=p.n}else{pickWho(p.n);lastWho=p.n}goStep(2)};
+   const r=document.createElement('button');r.className='link';r.textContent='Rename';r.setAttribute('aria-label','Rename '+p.n);r.onclick=()=>startRename(p,i);
+   acts.append(w,r);d.append(acts);
    return d}))};
 const toPeople=()=>{people();show('people');$('ph').focus({preventScroll:true})};
 $('np').onclick=toPeople;$('tosetup').onclick=()=>{show('setup');$('uh').focus({preventScroll:true})};
