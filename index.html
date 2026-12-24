@@ -133,7 +133,7 @@ option{color:#222;background:#fff}
 #setup ol{list-style:none;margin:28px 0 0;padding:0;counter-reset:n}
 #setup li{counter-increment:n;border-top:1px solid var(--rule);padding:18px 0 20px 48px;position:relative}
 #setup li::before{content:counter(n);position:absolute;left:0;top:18px;width:30px;height:30px;border-radius:50%;background:var(--wax);color:#fff;text-align:center;line-height:30px}
-#setup .go{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-underline-offset:4px}
+#setup .go{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:4px;padding:0 22px;color:var(--bt);background:var(--btn);border:1px solid var(--btn);border-radius:2px;font-weight:500;text-decoration:none}
 .none{color:var(--soft);padding:6px 0}
 #rh{color:var(--soft);margin-bottom:14px}
 #splash{position:fixed;inset:0;display:grid;place-items:center;background:var(--desk);color:var(--soft);z-index:5}
@@ -216,11 +216,11 @@ option{color:#222;background:#fff}
 </section>
 <section id="setup" hidden>
  <h1 id="uh" tabindex="-1">Set up this device</h1><p>You do this once on each phone or computer. After that, letters simply arrive here.</p>
- <ol><li><h2>Make a free GitHub account</h2><p>GitHub keeps your letters in a private place. Skip this if you already have an account.</p><a class="go" href="https://github.com/signup" target="_blank" rel="noopener">Open GitHub sign-up</a></li>
+ <ol><li><h2>Add Letters to your Home Screen</h2><p>On an <b>iPhone or iPad</b>, open this page in <b>Safari</b>, tap the Share button (a square with an arrow pointing up), scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>. On an <b>Android phone</b>, open it in <b>Chrome</b>, tap the <b>⋮</b> menu, then <b>Add to Home screen</b>. After that, open Letters from its own icon.</p></li>
+ <li><h2>Make a free GitHub account</h2><p>You will need to create a GitHub account, please save your login info. Click the link below to sign up for GitHub, then leave the page when you are done. Skip this if you already have an account.</p><a class="go" href="https://github.com/signup" target="_blank" rel="noopener">Open GitHub sign-up</a></li>
  <li><h2>Tell your friend your username</h2><p>They need it to make the mailbox you’ll share. If a friend has already invited you, you can skip this.</p></li>
- <li><h2>Make your key</h2><p>Everything is filled in for you. Scroll down, press the green <b>Generate token</b> button, then copy the long code it shows. Keep it private, like a password: it opens your GitHub account.</p><a class="go" href="https://github.com/settings/tokens/new?scopes=repo&amp;description=Letters%20app" target="_blank" rel="noopener">Open the key page</a></li>
- <li><h2>Paste your key here</h2><p>It stays on this device and is never shared.</p><label class="field" for="kx"><span>Your key</span><input id="kx" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="ghp_…"></label><p id="ke" role="status"></p><button id="join">Open my mailbox</button></li>
- <li><h2>Add Letters to your Home Screen</h2><p>So it opens like a normal app. On an <b>iPhone or iPad</b>, open this page in <b>Safari</b>, tap the Share button (a square with an arrow pointing up), scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>. On an <b>Android phone</b>, open it in <b>Chrome</b>, tap the <b>⋮</b> menu, then <b>Add to Home screen</b>. After that, open Letters from its own icon.</p></li></ol>
+ <li><h2>Make your key</h2><p>Everything is filled in for you. Scroll down, press the green <b>Generate token</b> button, then copy the long code it shows. Keep it private, like a password: it opens your GitHub account. Take a screenshot then save to your passwords.</p><a class="go" href="https://github.com/settings/tokens/new?scopes=repo&amp;description=Letters%20app" target="_blank" rel="noopener">Open the key page</a></li>
+ <li><h2>Paste your key here</h2><p>It stays on this device and is never shared.</p><label class="field" for="kx"><span>Your key</span><input id="kx" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="ghp_…"></label><p id="ke" role="status"></p><button id="join">Open my mailbox</button></li></ol>
 </section>
 </main>
 <script>{
@@ -436,20 +436,18 @@ const people=()=>{$('acct').textContent='';if(me){const span=document.createElem
    const got=all().filter(l=>here(l)&&(l.dir==='sent'?(l.who||l.to):l.from)===p.n)[0];m.textContent=!p.live?'Waiting for '+p.n+' to join':(got?'Last letter '+day(got.sent):'No letters yet');t.append(b,m);d.append(t);
    const w=document.createElement('button');w.className='quiet';
    w.textContent='Write';w.setAttribute('aria-label','Write to '+p.n);w.onclick=()=>{show('write');if(!begun()){blank(p.n,p.n);lastWho=p.n}else{pickWho(p.n);lastWho=p.n}goStep(4);$('body').focus()};d.append(w);
-   if(!p.live){const x=document.createElement('div');x.className='more';const inv=document.createElement('button');inv.className='link';inv.textContent=shownP===p.n?'Hide invitation':'Show invitation';inv.setAttribute('aria-expanded',shownP===p.n);inv.onclick=()=>{shownP=shownP===p.n?'':p.n;people()};x.append(inv);
-    if(shownP===p.n){const q=document.createElement('div'),c=document.createElement('button');q.className='msg';q.textContent=invite();c.className='link';c.textContent='Copy to send';c.onclick=async()=>{try{await navigator.clipboard.writeText(invite());c.textContent='Copied'}catch{getSelection().selectAllChildren(q);c.textContent='Selected. Now copy it.'}};x.append(q,c)}d.append(x)}
    return d}))};
 const toPeople=()=>{people();show('people');$('ph').focus({preventScroll:true})};
 $('np').onclick=toPeople;$('tosetup').onclick=()=>{show('setup');$('uh').focus({preventScroll:true})};
 const appUrl=()=>location.origin+location.pathname.replace(/[^/]*$/,'');
-$('shareapp').onclick=async()=>{const url=appUrl(),note=me?`I've set up Letters so we can write each other slow letters — each one takes four days to arrive, like real post. Open ${url} and follow the steps (about 15 minutes, once). My GitHub username is ${me}.`:`Letters — write slow letters that take four days to arrive. ${url}`;
+$('shareapp').onclick=async()=>{const url=appUrl(),note=`I've set up an app called Letters, so we can write each other with the intentionality of having to wait. You will need to click on the link below and carefully read the instructions. My GitHub username is ${me}.\n\n${url}`;
   try{if(navigator.share){await navigator.share({title:'Letters',text:note});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(note);$('shareapp').textContent='Invitation copied';setTimeout(()=>$('shareapp').textContent='Invite someone',1800)}catch{$('shareapp').textContent=url}};
 $('addf').onsubmit=async e=>{e.preventDefault();const n=$('pn').value.trim(),g=$('pg').value.trim().replace(/^@/,'');
   const bad=!n?['pn','Add a name first.']:folk.some(p=>p.n.toLowerCase()===n.toLowerCase())?['pn','You already have someone called '+n+'.']:!/^[a-z\d](?:-?[a-z\d])*$/i.test(g)?['pg','A GitHub username has only letters, numbers and single dashes.']:g.toLowerCase()===me?['pg','That’s your own username.']:folk.some(p=>p.g&&p.g.toLowerCase()===g.toLowerCase())?['pg','That person already has a mailbox.']:null;
   if(bad){$('pe').textContent=bad[1];$(bad[0]).focus();return}
   $('addb').disabled=true;$('pe').textContent='Making their mailbox on GitHub…';
-  try{const repo=await makeMailbox(g);folk.push({n,g,repo,ok:true});keep('letters.people',folk);shownP=n;$('addf').reset();$('pe').textContent=n+'’s mailbox is ready. Send them the invitation below.';pickWho($('who').value);people()}
+  try{const repo=await makeMailbox(g);folk.push({n,g,repo,ok:true});keep('letters.people',folk);$('addf').reset();$('pe').textContent=n+'’s mailbox is ready.';pickWho($('who').value);people()}
   catch(err){$('pe').textContent=(err instanceof AuthError)?'Your key didn’t work. Set it up again below.':(err.message||'Could not reach GitHub. Check your connection.')}
   finally{$('addb').disabled=false}};
 /* ---------- sign in / sync ---------- */
