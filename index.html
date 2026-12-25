@@ -94,9 +94,9 @@ button.quiet{background:none;color:var(--ink);border-color:var(--rule)}
 .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
 .note{font-size:15px;color:var(--soft);margin-top:32px}
 #read+.note{text-align:center}
-@media(prefers-reduced-motion:reduce){.flap,.seal{transition:none}}@keyframes secIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.secIn{animation:secIn .3s ease both}@keyframes turnR{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}@keyframes turnL{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}.turnR{animation:turnR .28s ease both}.turnL{animation:turnL .28s ease both}@media(prefers-reduced-motion:reduce){.secIn,.turnR,.turnL{animation:none}}
+@media(prefers-reduced-motion:reduce){.flap,.seal{transition:none}}@keyframes secIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.secIn{animation:secIn .3s ease both}@keyframes turnR{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}@keyframes turnL{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}.turnR{animation:turnR .28s ease both}.turnL{animation:turnL .28s ease both}@media(prefers-reduced-motion:reduce){.secIn,.turnR,.turnL{animation:none}}@keyframes postIn{0%{opacity:0;transform:translateY(70px) rotate(-2deg) scale(.92)}60%{opacity:1;transform:translateY(-7px) rotate(0) scale(1.012)}100%{transform:none}}#front.posting{animation:postIn .62s cubic-bezier(.2,.8,.2,1) both}#front.posting .st{transform-origin:center;animation:stampOn .5s cubic-bezier(.2,.9,.3,1) .3s both}@keyframes stampOn{0%{opacity:0;transform:scale(1.8) rotate(-15deg)}65%{opacity:1;transform:scale(.9) rotate(3deg)}100%{transform:scale(1) rotate(0)}}@media(prefers-reduced-motion:reduce){#front.posting,#front.posting .st{animation:none}}
 .env.ev{container-type:inline-size;color:var(--pen)}
-.ev .who{position:absolute;left:24%;right:12%;top:54%;font:7.2cqw/1.25 "Satisfy",cursive;text-align:left;overflow-wrap:anywhere;max-height:40%;overflow:hidden}
+.ev .who{position:absolute;left:24%;right:10%;top:50%;font:10cqw/1.15 "Satisfy",cursive;text-align:left;overflow-wrap:anywhere;max-height:46%;overflow:hidden}
 .ev .st{position:absolute;right:5%;top:7%;width:15%}.ev .st svg{display:block;width:100%}
 .ev .mark{position:absolute;right:13%;top:4%;width:44%;opacity:.82}
 .ev .back{position:absolute;inset:0;width:100%;height:100%}
@@ -320,7 +320,7 @@ const tabs=(el,n,at,go,add)=>{el.replaceChildren(...['Front',...Array.from({leng
 const front=(boxEl,img,l)=>{const has=l.k==='photo'&&!!l.photo;boxEl.className='paper face'+(has?' '+l.z:'');boxEl.dataset.p=l.p;img.hidden=!has;if(has){if(img.src!==l.photo)img.src=l.photo;img.style.objectPosition=l.pos[0]+'% '+l.pos[1]+'%'}else img.removeAttribute('src');return has};
 const look=()=>{$('paper').dataset.p=on('p');$('paper').dataset.f=on('f');const has=front($('face'),$('fi'),{...get(),photo}),want=on('k')==='photo';$('photo').hidden=!want;$('zs').hidden=!has;$('libt').textContent=photo?'Choose another photo':'Choose a photo';
   const drag=has&&on('z')==='fill';if(drag){$('face').tabIndex=0;$('face').setAttribute('role','group');$('face').setAttribute('aria-label','Front photo. Drag it, or use the arrow keys, to choose what shows.')}else for(const a of['tabindex','role','aria-label'])$('face').removeAttribute(a)};
-const open=i=>{const prev=cur;cur=i;const f=i===0;$('face').hidden=!f;$('paper').hidden=f;{const vis=f?$('face'):$('paper'),cls=i>=prev?'turnR':'turnL';vis.classList.remove('turnR','turnL');void vis.offsetWidth;vis.classList.add(cls)}if(!f&&stale){reflow();cur=Math.min(cur,pages.length)}
+const open=i=>{const prev=cur;cur=i;const f=i===0;$('face').hidden=!f;$('paper').hidden=f;if(i!==prev){const vis=f?$('face'):$('paper'),cls=i>prev?'turnR':'turnL';vis.classList.remove('turnR','turnL');void vis.offsetWidth;vis.classList.add(cls)}if(!f&&stale){reflow();cur=Math.min(cur,pages.length)}
   const n=pages.length;setPager(f,n);$('undo').hidden=!gone;$('drop').hidden=f||n===1;
   if(f){look();const has=on('k')==='photo'&&photo;say(gone?'Page removed.':!has?'The front is plain.':on('z')==='fill'?'Drag the photo to choose what shows.':'The whole photo shows.');return}
   $('dear').hidden=cur!==1;$('sign').hidden=cur!==n;$('body').style.setProperty('--n',cur===1?12:14);$('body').setAttribute('aria-label',`Page ${cur} of your letter`);
@@ -426,8 +426,8 @@ const send=async surprise=>{const l=get();if(!l.who){$('oops').textContent=folk.
   const data={v:1,fromLogin:me,who:person.n,to:l.to||person.n,from:l.from||'',pages:pages.map(p=>({...p})),p:l.p,f:l.f,s:l.s,k:l.k,z:l.z,pos:l.pos,photo:l.k==='photo'?photo:'',surprise:!!surprise,sent:Date.now()};
   $('oops').textContent='';$('go').disabled=$('go2').disabled=true;(surprise?$('go2'):$('go')).textContent='Posting…';
   try{const{id,sha}=await sendLetter({full:person.repo},data);letters.push(toLetter(id,{full:person.repo,other:person.g},data,sha));saveList();
-    const Lx=letters[letters.length-1],who=person.n;face($('front'),Lx);$('sh').textContent='On its way';$('sp').textContent='Arrives '+day(due(Lx),{weekday:'long',month:'long',day:'numeric'})+'. It stays sealed until then.'+(surprise?' '+who+' won’t know it’s coming until it lands.':' '+who+' will see it’s on the way.');
-    blank('');side(false);show('sent');$('sh').focus();}
+    const Lx=letters[letters.length-1],who=person.n;face($('front'),Lx);$('sh').textContent='On its way';$('sp').textContent='Arrives '+day(due(Lx),{weekday:'long',month:'long',day:'numeric'})+'.'+(surprise?' '+who+' won’t know it’s coming until it lands.':' '+who+' will see it’s on the way.');
+    blank('');side(false);show('sent');$('front').classList.remove('posting');void $('front').offsetWidth;$('front').classList.add('posting');$('sh').focus();}
   catch(err){$('oops').textContent=(err instanceof AuthError)?'Your key didn’t work. Set it up again on the People screen.':(err.message||'Something went wrong. Check your connection and try again.')}
   finally{$('go').disabled=$('go2').disabled=false;$('go').textContent='Post it openly';$('go2').textContent='Post it quietly'}};
 $('go').onclick=()=>send(false);$('go2').onclick=()=>send(true);
