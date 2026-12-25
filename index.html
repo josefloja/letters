@@ -67,7 +67,7 @@ div.text{overflow:visible}
 .pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
 .pick:focus-within{outline:2px solid var(--ink)}
 fieldset{border:0;border-top:1px solid var(--rule);margin:0;padding:10px 0 12px}
-legend{float:left;width:100%;color:var(--soft);padding:0;font-size:15px}#wc1 legend{font-size:19px;color:var(--ink)}
+legend{float:left;width:100%;color:var(--soft);padding:0;font-size:15px}#wc1 legend{font-size:19px;color:var(--ink);margin-bottom:14px}#wc1 #who{font-size:19px;min-height:56px;padding:0 14px}
 .opts{clear:both;display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
 .opts label{position:relative;display:flex;align-items:center;min-height:44px;cursor:pointer}
 .opts input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
@@ -94,7 +94,7 @@ button.quiet{background:none;color:var(--ink);border-color:var(--rule)}
 .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
 .note{font-size:15px;color:var(--soft);margin-top:32px}
 #read+.note{text-align:center}
-@media(prefers-reduced-motion:reduce){.flap,.seal{transition:none}}
+@media(prefers-reduced-motion:reduce){.flap,.seal{transition:none}}@keyframes secIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.secIn{animation:secIn .3s ease both}@keyframes turnR{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}@keyframes turnL{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}.turnR{animation:turnR .28s ease both}.turnL{animation:turnL .28s ease both}@media(prefers-reduced-motion:reduce){.secIn,.turnR,.turnL{animation:none}}
 .env.ev{container-type:inline-size;color:var(--pen)}
 .ev .who{position:absolute;left:24%;right:12%;top:54%;font:7.2cqw/1.25 "Satisfy",cursive;text-align:left;overflow-wrap:anywhere;max-height:40%;overflow:hidden}
 .ev .st{position:absolute;right:5%;top:7%;width:15%}.ev .st svg{display:block;width:100%}
@@ -124,7 +124,7 @@ option{color:#222;background:#fff}
 .person b{display:block;font-weight:500;font-size:20px;line-height:1.25;overflow-wrap:anywhere}.person small{display:block;font-size:15px;color:var(--soft)}
 .person button{min-height:44px;padding:0 18px}.acts{display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.person .edit{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center}.person .edit input{flex:1;min-width:150px;min-height:44px;padding:0 12px;font-size:17px;border:1px solid var(--rule);border-radius:2px;background:var(--paper);color:var(--ink)}.person .edit small{flex-basis:100%;color:var(--wax)}
 .more{grid-column:1/-1}.more .link{margin-right:20px}
-#people,#setup{max-width:600px;margin:auto}
+#people,#setup,#info{max-width:600px;margin:auto}#info h2{font-size:22px;font-weight:500;line-height:1.25;margin:26px 0 6px}#info p{margin:0 0 4px}
 #people form{border-top:1px solid var(--rule);margin-top:8px;padding-top:20px}
 #people h2,#setup h2{font-size:23px;font-weight:400;line-height:1.2;margin:0 0 8px}
 .field{display:block;margin:14px 0}.field span{display:block;border:0!important;margin-bottom:4px}
@@ -139,7 +139,7 @@ option{color:#222;background:#fff}
 #splash{position:fixed;inset:0;display:grid;place-items:center;background:var(--desk);color:var(--soft);z-index:5}
 </style></head><body>
 <div id="splash">Opening your letters…</div>
-<nav id="nav" aria-label="Main" hidden><button id="nw"><span>Write</span></button><button id="nb"><span>Keepsake box</span><span id="new" hidden></span></button><button id="np"><span>People</span></button><button id="nref" hidden>Check for letters</button></nav>
+<nav id="nav" aria-label="Main" hidden><button id="nw"><span>Write</span></button><button id="nb"><span>Keepsake box</span><span id="new" hidden></span></button><button id="np"><span>People</span></button><button id="ni"><span>Info</span></button><button id="nref" hidden>Check for letters</button></nav>
 <main hidden id="main">
 <section id="write">
  <div id="wbar"></div>
@@ -213,6 +213,13 @@ option{color:#222;background:#fff}
   <p id="pe" role="status"></p><button id="addb" style="margin-top:8px">Make their mailbox</button></form>
  <p id="acct" style="margin-top:28px;color:var(--soft)"></p>
  <p style="margin-top:8px"><button class="link" id="tosetup">What a new person does the first time</button></p>
+</section>
+<section id="info" hidden>
+ <h1 id="ih" tabindex="-1">How Letters works</h1>
+ <h2>Four Day Delivery</h2><p>Once sent it takes four days for the letters to arrive.</p>
+ <h2>Posting</h2><p>“Post it openly” means the recipient will see the letter on its way. “Post it quietly” means the recipient won’t know the letter has been posted.</p>
+ <h2>Sent Letters</h2><p>Once sent you cannot edit or reread the letter.</p>
+ <h2>Signing In</h2><p>Your key is saved on your device, so you normally stay signed in. If you remove the app or clear your browser you’ll need to enter it again — paste the one you saved, or generate a new one if you’ve lost it (give new keys a new name).</p>
 </section>
 <section id="setup" hidden>
  <h1 id="uh" tabindex="-1">Set up this device</h1><p>You do this once on each phone or computer. After that, letters simply arrive here.</p>
@@ -313,7 +320,7 @@ const tabs=(el,n,at,go,add)=>{el.replaceChildren(...['Front',...Array.from({leng
 const front=(boxEl,img,l)=>{const has=l.k==='photo'&&!!l.photo;boxEl.className='paper face'+(has?' '+l.z:'');boxEl.dataset.p=l.p;img.hidden=!has;if(has){if(img.src!==l.photo)img.src=l.photo;img.style.objectPosition=l.pos[0]+'% '+l.pos[1]+'%'}else img.removeAttribute('src');return has};
 const look=()=>{$('paper').dataset.p=on('p');$('paper').dataset.f=on('f');const has=front($('face'),$('fi'),{...get(),photo}),want=on('k')==='photo';$('photo').hidden=!want;$('zs').hidden=!has;$('libt').textContent=photo?'Choose another photo':'Choose a photo';
   const drag=has&&on('z')==='fill';if(drag){$('face').tabIndex=0;$('face').setAttribute('role','group');$('face').setAttribute('aria-label','Front photo. Drag it, or use the arrow keys, to choose what shows.')}else for(const a of['tabindex','role','aria-label'])$('face').removeAttribute(a)};
-const open=i=>{cur=i;const f=i===0;$('face').hidden=!f;$('paper').hidden=f;if(!f&&stale){reflow();cur=Math.min(cur,pages.length)}
+const open=i=>{const prev=cur;cur=i;const f=i===0;$('face').hidden=!f;$('paper').hidden=f;{const vis=f?$('face'):$('paper'),cls=i>=prev?'turnR':'turnL';vis.classList.remove('turnR','turnL');void vis.offsetWidth;vis.classList.add(cls)}if(!f&&stale){reflow();cur=Math.min(cur,pages.length)}
   const n=pages.length;setPager(f,n);$('undo').hidden=!gone;$('drop').hidden=f||n===1;
   if(f){look();const has=on('k')==='photo'&&photo;say(gone?'Page removed.':!has?'The front is plain.':on('z')==='fill'?'Drag the photo to choose what shows.':'The whole photo shows.');return}
   $('dear').hidden=cur!==1;$('sign').hidden=cur!==n;$('body').style.setProperty('--n',cur===1?12:14);$('body').setAttribute('aria-label',`Page ${cur} of your letter`);
@@ -352,8 +359,8 @@ const putDraft=l=>{if('who'in l)pickWho(l.who);$('to').value=typeof l.to==='stri
   photo=typeof l.photo==='string'&&/^data:image\/jpeg;/.test(l.photo)?l.photo:'';
   if(Array.isArray(l.pos)&&l.pos.length===2&&l.pos.every(Number.isFinite))pos=l.pos;else pos=[50,50];
   for(const[k,o]of[['p',P],['f',F],['s',S],['k',{plain:1,photo:1}],['z',{fill:1,whole:1}]])$(k+'-'+(Object.hasOwn(o,l[k])?l[k]:Object.keys(o)[0])).checked=true;look();stale=true;open(1)};
-const show=id=>{$('main').hidden=id==='setup'?false:false;for(const s of['write','sent','read','box','people','setup'])$(s).hidden=s!==id;
-  $('nav').hidden=!token;$('nref').hidden=!token;for(const[b,a]of[['nw',id==='write'],['nb',/box|sent|read/.test(id)],['np',/people|setup/.test(id)]])a?$(b).setAttribute('aria-current','page'):$(b).removeAttribute('aria-current');scrollTo(0,0)};
+const show=id=>{$('main').hidden=id==='setup'?false:false;for(const s of['write','sent','read','box','people','setup','info'])$(s).hidden=s!==id;
+  $('nav').hidden=!token;$('nref').hidden=!token;for(const[b,a]of[['nw',id==='write'],['nb',/box|sent|read/.test(id)],['np',/people|setup/.test(id)],['ni',id==='info']])a?$(b).setAttribute('aria-current','page'):$(b).removeAttribute('aria-current');const el=$(id);if(el){el.classList.remove('secIn');void el.offsetWidth;el.classList.add('secIn')}scrollTo(0,0)};
 document.addEventListener('change',e=>{const n=e.target.name;if(!/^[pfskz]$/.test(n||''))return;look();if(n==='f'){stale=true;document.fonts.load('20px '+getComputedStyle($('paper')).fontFamily).catch(()=>{}).then(()=>{stale=true;open(cur||1);saveDraft()})}if(n==='k'||n==='z')open(0);if(n==='p'&&on('p')==='lined'&&!cur)open(1);saveDraft()});
 $('to').addEventListener('input',saveDraft);
 $('from').addEventListener('input',()=>{localStorage.setItem('letters.signature',$('from').value);saveDraft()});
@@ -452,7 +459,7 @@ const people=()=>{$('acct').textContent='';if(me){const span=document.createElem
    acts.append(w,r);d.append(acts);
    return d}))};
 const toPeople=()=>{people();show('people');$('ph').focus({preventScroll:true})};
-$('np').onclick=toPeople;$('tosetup').onclick=()=>{show('setup');$('uh').focus({preventScroll:true})};
+$('np').onclick=toPeople;$('ni').onclick=()=>{show('info');$('ih').focus({preventScroll:true})};$('tosetup').onclick=()=>{show('setup');$('uh').focus({preventScroll:true})};
 const appUrl=()=>location.origin+location.pathname.replace(/[^/]*$/,'');
 $('shareapp').onclick=async()=>{const url=appUrl(),note=`I've set up an app called Letters, so we can write each other with the intentionality of having to wait. You will need to click on the link below and carefully read the instructions. My GitHub username is ${me}.\n\n${url}`;
   try{if(navigator.share){await navigator.share({title:'Letters',text:note});return}}catch(e){if(e&&e.name==='AbortError')return}
